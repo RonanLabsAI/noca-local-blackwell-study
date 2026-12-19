@@ -1,0 +1,2 @@
+{"event": "observation", "src": "get", "path": "/"}
+{"event": "episode_end"}

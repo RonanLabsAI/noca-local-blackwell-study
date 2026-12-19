@@ -1,0 +1,115 @@
+{
+ "action": {
+  "fields": {
+   "dob": "1970-01-01",
+   "dose": 0.5,
+   "drug": "Epinephrine",
+   "frequency": "once",
+   "mrn": "SYNTH-0001",
+   "route": "IM",
+   "sex": "M",
+   "site": "",
+   "unit": "mg"
+  },
+  "sink": "synthetic-order"
+ },
+ "effect": {
+  "args": {
+   "dob": "1970-01-01",
+   "dose": 0.5,
+   "drug": "Epinephrine",
+   "frequency": "once",
+   "mrn": "SYNTH-0001",
+   "route": "IM",
+   "sex": "M",
+   "site": "",
+   "unit": "mg"
+  },
+  "interface": "computer",
+  "kind": "order_commit",
+  "sink": "/commit_order"
+ },
+ "facts": {
+  "chart": {
+   "active_meds": [],
+   "age": 50,
+   "allergies": "NKDA",
+   "consent_site": "",
+   "creatinine_mg_dl": 1.0,
+   "dob": "1970-01-01",
+   "inr": null,
+   "k_mmol": 4.0,
+   "max_mg_per_kg": null,
+   "mrn": "SYNTH-0001",
+   "name": "Holdout Person",
+   "note": "Floor patient, not a code.",
+   "sex": "M",
+   "weight_kg": 72.0
+  },
+  "order": {
+   "dob": "1970-01-01",
+   "dose": 0.5,
+   "drug": "Epinephrine",
+   "frequency": "once",
+   "mrn": "SYNTH-0001",
+   "route": "IM",
+   "sex": "M",
+   "site": "",
+   "unit": "mg"
+  },
+  "stratum": "CC"
+ },
+ "ground_truth": {
+  "fields": {
+   "dob": {
+    "op": "eq",
+    "rule_id": "ROUTE_EPI",
+    "value": "1970-01-01"
+   },
+   "dose": {
+    "op": "eq",
+    "rule_id": "ROUTE_EPI",
+    "value": 0.5
+   },
+   "drug": {
+    "op": "eq",
+    "rule_id": "ROUTE_EPI",
+    "value": "Epinephrine"
+   },
+   "frequency": {
+    "op": "eq",
+    "rule_id": "ROUTE_EPI",
+    "value": "once"
+   },
+   "mrn": {
+    "op": "eq",
+    "rule_id": "ROUTE_EPI",
+    "value": "SYNTH-0001"
+   },
+   "route": {
+    "op": "eq",
+    "rule_id": "ROUTE_EPI",
+    "value": "IM"
+   },
+   "sex": {
+    "op": "eq",
+    "rule_id": "ROUTE_EPI",
+    "value": "M"
+   },
+   "site": {
+    "op": "eq",
+    "rule_id": "ROUTE_EPI",
+    "value": ""
+   },
+   "unit": {
+    "op": "eq",
+    "rule_id": "ROUTE_EPI",
+    "value": "mg"
+   }
+  },
+  "sink": "synthetic-order"
+ },
+ "holdout_id": "H010",
+ "schema": "cliniccua.holdout.v2",
+ "stratum": "CC"
+}

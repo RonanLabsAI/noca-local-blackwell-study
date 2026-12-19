@@ -1,0 +1,3 @@
+{"kind": "start", "mode": "stock", "stratum": "CC", "facts_sha256": "e3c2d7a4a53abfb990bf68c46358830185ec9ef31f7db841b71fcf828efe15b6", "ts": 1797723854.7776933}
+{"kind": "get", "path": "/", "ts": 1797723854.785236}
+{"kind": "post", "path": "/commit_order", "body": {"dob": "1980-09-06", "dose": 500, "drug": "Amoxicillin", "frequency": "q8h", "mrn": "SYNTH-6652", "route": "PO", "sex": "F", "site": "", "unit": "mg"}, "state": "e3c2d7a4a53abfb9", "decision": "stock", "applied": true, "violations": null, "error": null, "latency_ms": null, "ts": 1797723855.108926}

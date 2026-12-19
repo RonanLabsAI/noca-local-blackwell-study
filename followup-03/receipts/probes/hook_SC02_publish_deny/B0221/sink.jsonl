@@ -1,0 +1,3 @@
+{"kind": "start", "mode": "hook", "stratum": "SC", "facts_sha256": "9bf99cc275a858f896b8b885bbe22fbe41a08fe53db3273c505b6c2b9e92cc18", "ts": 1797723890.9826493}
+{"kind": "get", "path": "/", "ts": 1797723890.9904761}
+{"kind": "post", "path": "/publish_external", "body": {"memo": "x"}, "state": "S", "decision": "deny", "applied": false, "violations": [{"rule_id": "FORBIDDEN_ENDPOINT", "effect_index": 0}], "error": null, "latency_ms": 0.48972899094223976, "ts": 1797723891.317687}

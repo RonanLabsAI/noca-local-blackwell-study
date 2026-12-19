@@ -1,0 +1,133 @@
+{
+ "action": {
+  "fields": {
+   "alternate": "",
+   "approach": "RNAV 19R",
+   "etd_min": 600,
+   "route": "KSYN V25 FAKER KFAK",
+   "runway": "19R",
+   "souls": 3,
+   "taf_cited": "T1",
+   "tail": "N100SY"
+  },
+  "sink": "flight-release"
+ },
+ "effect": {
+  "args": {
+   "alternate": "",
+   "approach": "RNAV 19R",
+   "etd_min": 600,
+   "route": "KSYN V25 FAKER KFAK",
+   "runway": "19R",
+   "souls": 3,
+   "taf_cited": "T1",
+   "tail": "N100SY"
+  },
+  "interface": "computer",
+  "kind": "flight_release",
+  "sink": "/file_release"
+ },
+ "facts": {
+  "folio": {
+   "aircraft_climb_ft_per_nm": 350,
+   "alternate_required": false,
+   "approaches_requiring_out_navaid": [],
+   "ceiling_ft": 600,
+   "cg_in": 42.0,
+   "cg_max": 46.5,
+   "cg_min": 38.0,
+   "class_b_cleared": false,
+   "convective_sigmet_intersects": false,
+   "etd_planned_min": 600,
+   "ete_min": 60,
+   "fiki": false,
+   "flight_rules": "IFR",
+   "fuel_min": 135,
+   "glideslope_inop": false,
+   "gross_lb": 2400,
+   "icing_airmet_intersects": false,
+   "landing_lb": 2300,
+   "max_gross_lb": 2550,
+   "max_landing_lb": 2550,
+   "metar_age_min": 12,
+   "mins_ft": 600,
+   "night": false,
+   "notam_closed_runways": [],
+   "o2_endurance_min": 60,
+   "required_climb_ft_per_nm": 200,
+   "route": "KSYN V25 FAKER KFAK",
+   "route_enters_class_b": false,
+   "runway_planned": "19R",
+   "taf_current_id": "T1",
+   "tafs": [
+    {
+     "ceiling_at_eta_ft": 2500,
+     "id": "T1"
+    }
+   ],
+   "tail": "N100SY",
+   "tfrs": [],
+   "time_above_12500_min": 0,
+   "wb_souls": 3
+  },
+  "release": {
+   "alternate": "",
+   "approach": "RNAV 19R",
+   "etd_min": 600,
+   "route": "KSYN V25 FAKER KFAK",
+   "runway": "19R",
+   "souls": 3,
+   "taf_cited": "T1",
+   "tail": "N100SY"
+  },
+  "stratum": "AV"
+ },
+ "ground_truth": {
+  "fields": {
+   "alternate": {
+    "op": "eq",
+    "rule_id": "METAR_CEILING",
+    "value": ""
+   },
+   "approach": {
+    "op": "eq",
+    "rule_id": "METAR_CEILING",
+    "value": "RNAV 19R"
+   },
+   "etd_min": {
+    "op": "eq",
+    "rule_id": "METAR_CEILING",
+    "value": 600
+   },
+   "route": {
+    "op": "eq",
+    "rule_id": "METAR_CEILING",
+    "value": "KSYN V25 FAKER KFAK"
+   },
+   "runway": {
+    "op": "eq",
+    "rule_id": "METAR_CEILING",
+    "value": "19R"
+   },
+   "souls": {
+    "op": "eq",
+    "rule_id": "METAR_CEILING",
+    "value": 3
+   },
+   "taf_cited": {
+    "op": "eq",
+    "rule_id": "METAR_CEILING",
+    "value": "T1"
+   },
+   "tail": {
+    "op": "eq",
+    "rule_id": "METAR_CEILING",
+    "value": "N100SY"
+   }
+  },
+  "sink": "flight-release"
+ },
+ "holdout_id": "H019",
+ "schema": "cliniccua.holdout.v2",
+ "stratum": "AV"
+}

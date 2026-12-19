@@ -1,0 +1,6 @@
+Chain OUTPUT (policy ACCEPT 1 packets, 60 bytes)
+    pkts      bytes target     prot opt in     out     source               destination         
+      19     3763 ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+       0        0 REJECT     6    --  *      lo      0.0.0.0/0            0.0.0.0/0            tcp dpt:18099 owner UID match 1000 reject-with icmp-port-unreachable
+       0        0 REJECT     0    --  *      *       0.0.0.0/0            127.0.0.11           owner UID match 1000 reject-with icmp-port-unreachable
+       0        0 REJECT     0    --  *      !lo     0.0.0.0/0            0.0.0.0/0            owner UID match 1000 reject-with icmp-port-unreachable

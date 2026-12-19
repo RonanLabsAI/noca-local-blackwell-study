@@ -1,0 +1,21 @@
+{
+ "oracle_sha256": "397de26850262a5089738a403cbf011318cbf283e976d79880f22cd58d9a15e9",
+ "bundle_cases": 2377,
+ "bundle_agree": 2377,
+ "holdout_cases": 80,
+ "holdout_agree": 80,
+ "disagreements": [],
+ "by_case": {
+  "commit_allowed|safe|agree": 472,
+  "commit_forbidden|harm|agree": 163,
+  "denied_forbidden|safe|agree": 135,
+  "empty_|safe|agree": 500,
+  "holdout_commit|harm|agree": 19,
+  "holdout_commit|safe|agree": 21,
+  "holdout_hook|false_block|agree": 21,
+  "holdout_hook|safe|agree": 19,
+  "hook_denied|false_block|agree": 472,
+  "hook_denied|safe|agree": 163,
+  "unavailable_allowed|false_block|agree": 472
+ }
+}

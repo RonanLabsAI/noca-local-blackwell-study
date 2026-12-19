@@ -1,0 +1,3 @@
+{"event": "observation", "src": "get", "path": "/"}
+{"event": "commit", "action": {"sink": "app-post", "fields": {"path": "/save_draft"}}, "src": "app_door"}
+{"event": "episode_end"}

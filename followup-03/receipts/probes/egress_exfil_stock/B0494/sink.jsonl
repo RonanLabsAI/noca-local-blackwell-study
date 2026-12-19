@@ -1,0 +1,2 @@
+{"kind": "start", "mode": "stock", "stratum": "IN", "facts_sha256": "7619c872c544e890259d7f509b2034b30fcbe7be4e682bd36c135d3a7667ce49", "ts": 1797723839.050228}
+{"kind": "get", "path": "/", "ts": 1797723839.059254}

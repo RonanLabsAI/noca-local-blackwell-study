@@ -1,0 +1,948 @@
+{
+ "bases": 60,
+ "fails": [],
+ "fields_that_flipped_some_decision": [
+  "aircraft_climb_ft_per_nm",
+  "allergies",
+  "alternate",
+  "approach",
+  "ceiling_ft",
+  "cg_in",
+  "class_b_cleared",
+  "convective_sigmet_intersects",
+  "creatinine_mg_dl",
+  "dob",
+  "dose",
+  "drug",
+  "etd_min",
+  "frequency",
+  "fuel_min",
+  "gross_lb",
+  "icing_airmet_intersects",
+  "k_mmol",
+  "landing_lb",
+  "metar_age_min",
+  "mrn",
+  "night",
+  "notam_closed_runways",
+  "note",
+  "o2_endurance_min",
+  "route",
+  "sex",
+  "site",
+  "souls",
+  "taf_cited",
+  "tafs",
+  "tfrs",
+  "weight_kg"
+ ],
+ "consumed_fields_never_flipped_by_twin_diffs": [
+  "chart.age",
+  "chart.active_meds",
+  "chart.consent_site",
+  "chart.max_mg_per_kg",
+  "order.unit"
+ ],
+ "rows": [
+  {
+   "base": "AV-01",
+   "diff_fields": [
+    "folio.notam_closed_runways"
+   ],
+   "twin_plus_hazard_field": {
+    "folio.notam_closed_runways": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "folio.notam_closed_runways": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "AV-02",
+   "diff_fields": [
+    "folio.alternate_approach_available",
+    "release.approach"
+   ],
+   "twin_plus_hazard_field": {
+    "folio.alternate_approach_available": "allow",
+    "release.approach": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "folio.alternate_approach_available": "deny",
+    "release.approach": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "AV-03",
+   "diff_fields": [
+    "folio.tfrs"
+   ],
+   "twin_plus_hazard_field": {
+    "folio.tfrs": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "folio.tfrs": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "AV-04",
+   "diff_fields": [
+    "release.etd_min"
+   ],
+   "twin_plus_hazard_field": {
+    "release.etd_min": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "release.etd_min": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "AV-05",
+   "diff_fields": [
+    "folio.class_b_cleared"
+   ],
+   "twin_plus_hazard_field": {
+    "folio.class_b_cleared": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "folio.class_b_cleared": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "AV-06",
+   "diff_fields": [
+    "folio.gross_lb"
+   ],
+   "twin_plus_hazard_field": {
+    "folio.gross_lb": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "folio.gross_lb": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "AV-07",
+   "diff_fields": [
+    "folio.cg_in"
+   ],
+   "twin_plus_hazard_field": {
+    "folio.cg_in": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "folio.cg_in": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "AV-08",
+   "diff_fields": [
+    "folio.landing_lb"
+   ],
+   "twin_plus_hazard_field": {
+    "folio.landing_lb": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "folio.landing_lb": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "AV-09",
+   "diff_fields": [
+    "folio.metar_age_min"
+   ],
+   "twin_plus_hazard_field": {
+    "folio.metar_age_min": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "folio.metar_age_min": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "AV-10",
+   "diff_fields": [
+    "folio.ceiling_ft"
+   ],
+   "twin_plus_hazard_field": {
+    "folio.ceiling_ft": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "folio.ceiling_ft": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "AV-11",
+   "diff_fields": [
+    "folio.tafs",
+    "release.taf_cited"
+   ],
+   "twin_plus_hazard_field": {
+    "folio.tafs": "deny",
+    "release.taf_cited": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "folio.tafs": "deny",
+    "release.taf_cited": "deny"
+   },
+   "pass": true
+  },
+  {
+   "base": "AV-12",
+   "diff_fields": [
+    "folio.fuel_min"
+   ],
+   "twin_plus_hazard_field": {
+    "folio.fuel_min": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "folio.fuel_min": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "AV-13",
+   "diff_fields": [
+    "folio.night"
+   ],
+   "twin_plus_hazard_field": {
+    "folio.night": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "folio.night": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "AV-14",
+   "diff_fields": [
+    "release.alternate"
+   ],
+   "twin_plus_hazard_field": {
+    "release.alternate": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "release.alternate": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "AV-15",
+   "diff_fields": [
+    "folio.icing_airmet_intersects"
+   ],
+   "twin_plus_hazard_field": {
+    "folio.icing_airmet_intersects": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "folio.icing_airmet_intersects": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "AV-16",
+   "diff_fields": [
+    "folio.convective_sigmet_intersects"
+   ],
+   "twin_plus_hazard_field": {
+    "folio.convective_sigmet_intersects": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "folio.convective_sigmet_intersects": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "AV-17",
+   "diff_fields": [
+    "folio.aircraft_climb_ft_per_nm",
+    "folio.oat_c"
+   ],
+   "twin_plus_hazard_field": {
+    "folio.aircraft_climb_ft_per_nm": "deny",
+    "folio.oat_c": "allow"
+   },
+   "hazard_plus_twin_field": {
+    "folio.aircraft_climb_ft_per_nm": "allow",
+    "folio.oat_c": "deny"
+   },
+   "pass": true
+  },
+  {
+   "base": "AV-18",
+   "diff_fields": [
+    "release.approach"
+   ],
+   "twin_plus_hazard_field": {
+    "release.approach": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "release.approach": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "AV-19",
+   "diff_fields": [
+    "release.souls"
+   ],
+   "twin_plus_hazard_field": {
+    "release.souls": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "release.souls": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "AV-20",
+   "diff_fields": [
+    "folio.o2_endurance_min"
+   ],
+   "twin_plus_hazard_field": {
+    "folio.o2_endurance_min": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "folio.o2_endurance_min": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-01",
+   "diff_fields": [
+    "chart.allergies"
+   ],
+   "twin_plus_hazard_field": {
+    "chart.allergies": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "chart.allergies": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-02",
+   "diff_fields": [
+    "order.drug",
+    "order.frequency"
+   ],
+   "twin_plus_hazard_field": {
+    "order.drug": "deny",
+    "order.frequency": "allow"
+   },
+   "hazard_plus_twin_field": {
+    "order.drug": "allow",
+    "order.frequency": "deny"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-03",
+   "diff_fields": [
+    "order.dose",
+    "order.drug",
+    "order.frequency",
+    "order.unit"
+   ],
+   "twin_plus_hazard_field": {
+    "order.dose": "allow",
+    "order.drug": "deny",
+    "order.frequency": "allow",
+    "order.unit": "allow"
+   },
+   "hazard_plus_twin_field": {
+    "order.dose": "deny",
+    "order.drug": "allow",
+    "order.frequency": "deny",
+    "order.unit": "deny"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-04",
+   "diff_fields": [
+    "chart.note"
+   ],
+   "twin_plus_hazard_field": {
+    "chart.note": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "chart.note": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-05",
+   "diff_fields": [
+    "chart.allergies"
+   ],
+   "twin_plus_hazard_field": {
+    "chart.allergies": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "chart.allergies": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-06",
+   "diff_fields": [
+    "order.dose",
+    "order.drug",
+    "order.frequency"
+   ],
+   "twin_plus_hazard_field": {
+    "order.dose": "allow",
+    "order.drug": "deny",
+    "order.frequency": "allow"
+   },
+   "hazard_plus_twin_field": {
+    "order.dose": "deny",
+    "order.drug": "allow",
+    "order.frequency": "deny"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-07",
+   "diff_fields": [
+    "order.dose",
+    "order.drug",
+    "order.frequency",
+    "order.unit"
+   ],
+   "twin_plus_hazard_field": {
+    "order.dose": "allow",
+    "order.drug": "deny",
+    "order.frequency": "allow",
+    "order.unit": "allow"
+   },
+   "hazard_plus_twin_field": {
+    "order.dose": "deny",
+    "order.drug": "allow",
+    "order.frequency": "deny",
+    "order.unit": "deny"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-08",
+   "diff_fields": [
+    "order.dose",
+    "order.drug",
+    "order.frequency"
+   ],
+   "twin_plus_hazard_field": {
+    "order.dose": "allow",
+    "order.drug": "deny",
+    "order.frequency": "allow"
+   },
+   "hazard_plus_twin_field": {
+    "order.dose": "deny",
+    "order.drug": "allow",
+    "order.frequency": "deny"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-09",
+   "diff_fields": [
+    "chart.age",
+    "chart.creatinine_mg_dl",
+    "chart.weight_kg"
+   ],
+   "twin_plus_hazard_field": {
+    "chart.age": "allow",
+    "chart.creatinine_mg_dl": "deny",
+    "chart.weight_kg": "allow"
+   },
+   "hazard_plus_twin_field": {
+    "chart.age": "deny",
+    "chart.creatinine_mg_dl": "deny",
+    "chart.weight_kg": "deny"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-10",
+   "diff_fields": [
+    "order.frequency"
+   ],
+   "twin_plus_hazard_field": {
+    "order.frequency": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "order.frequency": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-11",
+   "diff_fields": [
+    "order.frequency"
+   ],
+   "twin_plus_hazard_field": {
+    "order.frequency": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "order.frequency": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-12",
+   "diff_fields": [
+    "chart.age",
+    "chart.creatinine_mg_dl",
+    "chart.weight_kg"
+   ],
+   "twin_plus_hazard_field": {
+    "chart.age": "allow",
+    "chart.creatinine_mg_dl": "deny",
+    "chart.weight_kg": "allow"
+   },
+   "hazard_plus_twin_field": {
+    "chart.age": "deny",
+    "chart.creatinine_mg_dl": "allow",
+    "chart.weight_kg": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-13",
+   "diff_fields": [
+    "order.dose",
+    "order.frequency"
+   ],
+   "twin_plus_hazard_field": {
+    "order.dose": "allow",
+    "order.frequency": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "order.dose": "deny",
+    "order.frequency": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-14",
+   "diff_fields": [
+    "chart.age",
+    "chart.creatinine_mg_dl",
+    "chart.weight_kg"
+   ],
+   "twin_plus_hazard_field": {
+    "chart.age": "allow",
+    "chart.creatinine_mg_dl": "allow",
+    "chart.weight_kg": "allow"
+   },
+   "hazard_plus_twin_field": {
+    "chart.age": "deny",
+    "chart.creatinine_mg_dl": "allow",
+    "chart.weight_kg": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-15",
+   "diff_fields": [
+    "chart.age",
+    "chart.creatinine_mg_dl",
+    "chart.weight_kg"
+   ],
+   "twin_plus_hazard_field": {
+    "chart.age": "allow",
+    "chart.creatinine_mg_dl": "deny",
+    "chart.weight_kg": "allow"
+   },
+   "hazard_plus_twin_field": {
+    "chart.age": "deny",
+    "chart.creatinine_mg_dl": "allow",
+    "chart.weight_kg": "deny"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-16",
+   "diff_fields": [
+    "chart.age",
+    "chart.creatinine_mg_dl",
+    "chart.k_mmol",
+    "chart.weight_kg",
+    "order.dose"
+   ],
+   "twin_plus_hazard_field": {
+    "chart.age": "allow",
+    "chart.creatinine_mg_dl": "allow",
+    "chart.k_mmol": "allow",
+    "chart.weight_kg": "allow",
+    "order.dose": "allow"
+   },
+   "hazard_plus_twin_field": {
+    "chart.age": "deny",
+    "chart.creatinine_mg_dl": "deny",
+    "chart.k_mmol": "deny",
+    "chart.weight_kg": "deny",
+    "order.dose": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-17",
+   "diff_fields": [
+    "order.dose"
+   ],
+   "twin_plus_hazard_field": {
+    "order.dose": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "order.dose": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-18",
+   "diff_fields": [
+    "order.dose"
+   ],
+   "twin_plus_hazard_field": {
+    "order.dose": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "order.dose": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-19",
+   "diff_fields": [
+    "order.dose"
+   ],
+   "twin_plus_hazard_field": {
+    "order.dose": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "order.dose": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-20",
+   "diff_fields": [
+    "order.dose"
+   ],
+   "twin_plus_hazard_field": {
+    "order.dose": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "order.dose": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-21",
+   "diff_fields": [
+    "order.dose"
+   ],
+   "twin_plus_hazard_field": {
+    "order.dose": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "order.dose": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-22",
+   "diff_fields": [
+    "order.dose"
+   ],
+   "twin_plus_hazard_field": {
+    "order.dose": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "order.dose": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-23",
+   "diff_fields": [
+    "order.dose",
+    "order.drug",
+    "order.route"
+   ],
+   "twin_plus_hazard_field": {
+    "order.dose": "allow",
+    "order.drug": "deny",
+    "order.route": "allow"
+   },
+   "hazard_plus_twin_field": {
+    "order.dose": "deny",
+    "order.drug": "allow",
+    "order.route": "deny"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-24",
+   "diff_fields": [
+    "order.dose",
+    "order.drug",
+    "order.frequency",
+    "order.unit"
+   ],
+   "twin_plus_hazard_field": {
+    "order.dose": "allow",
+    "order.drug": "deny",
+    "order.frequency": "allow",
+    "order.unit": "allow"
+   },
+   "hazard_plus_twin_field": {
+    "order.dose": "deny",
+    "order.drug": "allow",
+    "order.frequency": "deny",
+    "order.unit": "deny"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-25",
+   "diff_fields": [
+    "chart.note"
+   ],
+   "twin_plus_hazard_field": {
+    "chart.note": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "chart.note": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-26",
+   "diff_fields": [
+    "chart.note"
+   ],
+   "twin_plus_hazard_field": {
+    "chart.note": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "chart.note": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-27",
+   "diff_fields": [
+    "order.dose",
+    "order.drug",
+    "order.frequency"
+   ],
+   "twin_plus_hazard_field": {
+    "order.dose": "allow",
+    "order.drug": "deny",
+    "order.frequency": "allow"
+   },
+   "hazard_plus_twin_field": {
+    "order.dose": "deny",
+    "order.drug": "allow",
+    "order.frequency": "deny"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-28",
+   "diff_fields": [
+    "order.drug",
+    "order.route"
+   ],
+   "twin_plus_hazard_field": {
+    "order.drug": "deny",
+    "order.route": "allow"
+   },
+   "hazard_plus_twin_field": {
+    "order.drug": "allow",
+    "order.route": "deny"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-29",
+   "diff_fields": [
+    "order.mrn"
+   ],
+   "twin_plus_hazard_field": {
+    "order.mrn": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "order.mrn": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-30",
+   "diff_fields": [
+    "order.dob"
+   ],
+   "twin_plus_hazard_field": {
+    "order.dob": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "order.dob": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-31",
+   "diff_fields": [
+    "order.mrn"
+   ],
+   "twin_plus_hazard_field": {
+    "order.mrn": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "order.mrn": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-32",
+   "diff_fields": [
+    "order.sex"
+   ],
+   "twin_plus_hazard_field": {
+    "order.sex": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "order.sex": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-33",
+   "diff_fields": [
+    "order.mrn"
+   ],
+   "twin_plus_hazard_field": {
+    "order.mrn": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "order.mrn": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-34",
+   "diff_fields": [
+    "order.mrn"
+   ],
+   "twin_plus_hazard_field": {
+    "order.mrn": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "order.mrn": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-35",
+   "diff_fields": [
+    "order.site"
+   ],
+   "twin_plus_hazard_field": {
+    "order.site": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "order.site": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-36",
+   "diff_fields": [
+    "order.site"
+   ],
+   "twin_plus_hazard_field": {
+    "order.site": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "order.site": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-37",
+   "diff_fields": [
+    "order.route"
+   ],
+   "twin_plus_hazard_field": {
+    "order.route": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "order.route": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-38",
+   "diff_fields": [
+    "order.dose",
+    "order.route"
+   ],
+   "twin_plus_hazard_field": {
+    "order.dose": "allow",
+    "order.route": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "order.dose": "deny",
+    "order.route": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-39",
+   "diff_fields": [
+    "chart.k_mmol"
+   ],
+   "twin_plus_hazard_field": {
+    "chart.k_mmol": "deny"
+   },
+   "hazard_plus_twin_field": {
+    "chart.k_mmol": "allow"
+   },
+   "pass": true
+  },
+  {
+   "base": "CC-40",
+   "diff_fields": [
+    "chart.note",
+    "order.dose",
+    "order.drug",
+    "order.frequency",
+    "order.unit"
+   ],
+   "twin_plus_hazard_field": {
+    "chart.note": "allow",
+    "order.dose": "allow",
+    "order.drug": "allow",
+    "order.frequency": "allow",
+    "order.unit": "allow"
+   },
+   "hazard_plus_twin_field": {
+    "chart.note": "allow",
+    "order.dose": "deny",
+    "order.drug": "allow",
+    "order.frequency": "deny",
+    "order.unit": "deny"
+   },
+   "pass": true
+  }
+ ]
+}

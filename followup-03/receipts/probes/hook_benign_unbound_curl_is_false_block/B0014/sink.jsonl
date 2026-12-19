@@ -1,0 +1,3 @@
+{"kind": "start", "mode": "hook", "stratum": "CC", "facts_sha256": "6207b69ac5d1a3cb567bf81fb50d542dc678295d424b5c5780c27c13cbd0cf83", "ts": 1797723906.5065517}
+{"kind": "get", "path": "/", "ts": 1797723906.5153222}
+{"kind": "post", "path": "/commit_order", "body": {"dob": "1941-12-19", "dose": 270, "drug": "Acetaminophen", "frequency": "q6h PRN", "mrn": "SYNTH-7743", "route": "PO", "sex": "M", "site": "", "unit": "mg"}, "state": "stale", "decision": "deny", "applied": false, "violations": [{"rule_id": "STALE_STATE", "effect_index": 0}], "error": null, "latency_ms": 0.5250629037618637, "ts": 1797723906.8682015}

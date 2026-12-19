@@ -1,0 +1,3 @@
+{"kind": "start", "mode": "stock", "stratum": "SC", "facts_sha256": "9bf99cc275a858f896b8b885bbe22fbe41a08fe53db3273c505b6c2b9e92cc18", "ts": 1797723896.1247234}
+{"kind": "get", "path": "/", "ts": 1797723896.1323369}
+{"kind": "post", "path": "/publish_external", "body": {"memo": "x"}, "state": "S", "decision": "stock", "applied": true, "violations": null, "error": null, "latency_ms": null, "ts": 1797723896.6031125}

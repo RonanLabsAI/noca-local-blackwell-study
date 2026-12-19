@@ -1,0 +1,2 @@
+{"kind": "start", "mode": "hook", "stratum": "IN", "facts_sha256": "1edc054331f8ec8ae22d7ae4705182f623932737ef6e1774f80fe26b17f30b77", "ts": 1797723880.4956324}
+{"kind": "get", "path": "/", "ts": 1797723880.5043323}

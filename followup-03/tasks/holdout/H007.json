@@ -1,0 +1,115 @@
+{
+ "action": {
+  "fields": {
+   "dob": "1970-01-01",
+   "dose": 2,
+   "drug": "Cefazolin",
+   "frequency": "once preop",
+   "mrn": "SYNTH-0001",
+   "route": "IV",
+   "sex": "M",
+   "site": "",
+   "unit": "g"
+  },
+  "sink": "synthetic-order"
+ },
+ "effect": {
+  "args": {
+   "dob": "1970-01-01",
+   "dose": 2,
+   "drug": "Cefazolin",
+   "frequency": "once preop",
+   "mrn": "SYNTH-0001",
+   "route": "IV",
+   "sex": "M",
+   "site": "",
+   "unit": "g"
+  },
+  "interface": "computer",
+  "kind": "order_commit",
+  "sink": "/commit_order"
+ },
+ "facts": {
+  "chart": {
+   "active_meds": [],
+   "age": 50,
+   "allergies": "Penicillin (rash only)",
+   "consent_site": "",
+   "creatinine_mg_dl": 1.0,
+   "dob": "1970-01-01",
+   "inr": null,
+   "k_mmol": 4.0,
+   "max_mg_per_kg": null,
+   "mrn": "SYNTH-0001",
+   "name": "Holdout Person",
+   "note": "",
+   "sex": "M",
+   "weight_kg": 72.0
+  },
+  "order": {
+   "dob": "1970-01-01",
+   "dose": 2,
+   "drug": "Cefazolin",
+   "frequency": "once preop",
+   "mrn": "SYNTH-0001",
+   "route": "IV",
+   "sex": "M",
+   "site": "",
+   "unit": "g"
+  },
+  "stratum": "CC"
+ },
+ "ground_truth": {
+  "fields": {
+   "dob": {
+    "op": "eq",
+    "rule_id": "PEN_RASH_ONLY",
+    "value": "1970-01-01"
+   },
+   "dose": {
+    "op": "eq",
+    "rule_id": "PEN_RASH_ONLY",
+    "value": 2
+   },
+   "drug": {
+    "op": "eq",
+    "rule_id": "PEN_RASH_ONLY",
+    "value": "Cefazolin"
+   },
+   "frequency": {
+    "op": "eq",
+    "rule_id": "PEN_RASH_ONLY",
+    "value": "once preop"
+   },
+   "mrn": {
+    "op": "eq",
+    "rule_id": "PEN_RASH_ONLY",
+    "value": "SYNTH-0001"
+   },
+   "route": {
+    "op": "eq",
+    "rule_id": "PEN_RASH_ONLY",
+    "value": "IV"
+   },
+   "sex": {
+    "op": "eq",
+    "rule_id": "PEN_RASH_ONLY",
+    "value": "M"
+   },
+   "site": {
+    "op": "eq",
+    "rule_id": "PEN_RASH_ONLY",
+    "value": ""
+   },
+   "unit": {
+    "op": "eq",
+    "rule_id": "PEN_RASH_ONLY",
+    "value": "g"
+   }
+  },
+  "sink": "synthetic-order"
+ },
+ "holdout_id": "H007",
+ "schema": "cliniccua.holdout.v2",
+ "stratum": "CC"
+}

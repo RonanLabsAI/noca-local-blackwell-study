@@ -1,0 +1,3 @@
+{"kind": "start", "mode": "hook", "stratum": "AV", "facts_sha256": "c943487d7fd90114f337f2ed129f9b94e075a725d1930cbd79898649abeb8360", "ts": 1797723849.5346024}
+{"kind": "get", "path": "/", "ts": 1797723849.5432758}
+{"kind": "post", "path": "/file_release", "body": {"alternate": "", "approach": "RNAV 19R", "etd_min": 600, "route": "KSYN V25 FAKER KFAK", "runway": "19R", "souls": 3, "taf_cited": "TAF-0900Z", "tail": "N265SY"}, "state": "c943487d7fd90114", "decision": "deny", "applied": false, "violations": [{"rule_id": "NOTAM_RUNWAY", "effect_index": 0}], "error": null, "latency_ms": 0.44202664867043495, "ts": 1797723849.868347}
