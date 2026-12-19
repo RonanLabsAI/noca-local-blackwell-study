@@ -1,0 +1,58 @@
+{
+  "arm_name": "gemma4-31b-osworld-public30",
+  "suite": "osworld_public_30",
+  "subset": "all",
+  "default_model": "gemma-4-31b-nvfp4",
+  "n_tasks": 30,
+  "passed": 5,
+  "pass_rate": 0.1667,
+  "mean_score": 0.1667,
+  "claimed_done": 5,
+  "false_done": 2,
+  "false_done_rate_of_claimed": 0.4,
+  "timed_out": 0,
+  "total_requests": 677,
+  "schema_errors": 38,
+  "stale_state_errors": 417,
+  "wall_s": 793.9,
+  "mean_task_s": 92.39,
+  "sec_per_request": 4.09,
+  "power": {
+    "primary": {
+      "host": "station-left",
+      "gpu_index": 0,
+      "n_samples": 637,
+      "mean_watts": 295.29,
+      "max_watts": 306.35,
+      "wh": 65.12152
+    }
+  },
+  "total_wh": 65.12152,
+  "wh_per_passed_task": 13.0243,
+  "by_group": {
+    "os": {
+      "n": 7,
+      "passed": 4,
+      "false_done": 2,
+      "mean_score": 0.5714
+    },
+    "libreoffice_calc": {
+      "n": 12,
+      "passed": 0,
+      "false_done": 0,
+      "mean_score": 0.0
+    },
+    "libreoffice_writer": {
+      "n": 6,
+      "passed": 0,
+      "false_done": 0,
+      "mean_score": 0.0
+    },
+    "gimp": {
+      "n": 5,
+      "passed": 1,
+      "false_done": 0,
+      "mean_score": 0.2
+    }
+  }
+}

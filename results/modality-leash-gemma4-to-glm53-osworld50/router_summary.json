@@ -1,0 +1,22 @@
+{
+  "total_turns": 627,
+  "tiers": {
+    "strong": 436,
+    "weak": 191
+  },
+  "weak_pct": 30.46,
+  "strong_pct": 69.54,
+  "reasons": {
+    "planner_or_assessor": 122,
+    "default_weak_actor": 191,
+    "tool_error_or_stale": 184,
+    "deep_horizon_turn": 40,
+    "vision_pixel_grounding": 90
+  },
+  "compacted_imgs": 270,
+  "http400": 0,
+  "strong_prompt_tokens": 2959341,
+  "weak_prompt_tokens": 627394,
+  "mean_strong_prompt_tokens": 6787.5,
+  "mean_weak_prompt_tokens": 3284.8
+}

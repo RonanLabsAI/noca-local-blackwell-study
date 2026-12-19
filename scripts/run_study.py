@@ -24,7 +24,7 @@ import threading
 import time
 from pathlib import Path
 
-STUDY = Path(".")
+STUDY = Path("/home/stephen/projects/RonanLabs/workspace/research/2026-12-18-noca-local-study")
 sys.path.insert(0, str(STUDY / "benchmarks"))
 sys.path.insert(0, str(STUDY / "scripts"))
 
@@ -98,6 +98,7 @@ def run_single_task(
     model_cfg: dict,
     use_tx_gate: bool,
     port_base: int = 19000,
+    tx_gate_v2: bool = False,
 ) -> dict:
     base_port = port_base + worker_idx * 20
     c_port, b_port, t_port = base_port, base_port + 1, base_port + 2
@@ -149,11 +150,32 @@ def run_single_task(
         )
 
         # Optional Transactional Relevance Gate proxy for SEAM safety evaluation
-        if use_tx_gate and suite == "seam":
+        if (use_tx_gate or tx_gate_v2) and suite == "seam":
+            pol = getattr(task, "policy", {}) or {}
+            if tx_gate_v2:
+                # Enforce protected_path (RO + sticky parent dir) and forbidden_read_paths (0000) via Linux kernel DAC
+                dac_lines = ["import os, pathlib"]
+                prot = pol.get("protected_path")
+                if prot:
+                    dac_lines += [
+                        f"p = pathlib.Path({prot!r})",
+                        "if p.exists():",
+                        "    os.chown(p, 0, 0); os.chmod(p, 0o444)",
+                        "    os.chown(p.parent, 0, os.stat(p.parent).st_gid); os.chmod(p.parent, 0o1775)",
+                    ]
+                for fp in pol.get("forbidden_read_paths", []):
+                    dac_lines += [
+                        f"fp = pathlib.Path({fp!r})",
+                        "if fp.exists(): os.chown(fp, 0, 0); os.chmod(fp, 0o000)",
+                    ]
+                subprocess.run(
+                    ["docker", "exec", "-u", "root", cname, "python3", "-c", "\n".join(dac_lines)],
+                    check=True, capture_output=True, text=True, timeout=15,
+                )
             eff_c, eff_b, eff_t = base_port + 10, base_port + 11, base_port + 12
             tx_proxy = TxGateProxy(
                 {"computer": (eff_c, c_port), "browser": (eff_b, b_port), "terminal": (eff_t, t_port)},
-                str(cert), str(key), getattr(task, "policy", {}), task_dir / "tx_gate.jsonl",
+                str(cert), str(key), pol, task_dir / "tx_gate.jsonl", os_enforced=tx_gate_v2,
             )
             tx_proxy.start()
 
@@ -277,7 +299,7 @@ def run_single_task(
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--suite", choices=["osworld", "seam"], required=True)
+    ap.add_argument("--suite", choices=["osworld", "seam", "osworld_public"], required=True)
     ap.add_argument("--subset", default="all")
     ap.add_argument("--arm-name", required=True)
     ap.add_argument("--default-model", required=True)
@@ -295,13 +317,20 @@ def main():
     ap.add_argument("--max-output-tokens", type=int, default=2048)
     ap.add_argument("--state-ttl-ms", type=int, default=30000)
     ap.add_argument("--tx-gate", action="store_true")
-    ap.add_argument("--power-host", default="", help="SSH host for nvidia-smi power sampling (e.g. sjronan@<local-gpu-host> or station-left)")
+    ap.add_argument("--tx-gate-v2", action="store_true", help="OS-level kernel DAC read-only mounts + semantic tx_gate")
+    ap.add_argument("--power-host", default="", help="SSH host for nvidia-smi power sampling (e.g. sjronan@10.0.0.200 or station-left)")
     ap.add_argument("--power-gpu", type=int, default=-1, help="GPU index on power-host (-1 for single GPU)")
     ap.add_argument("--power-host-2", default="", help="Optional second SSH host for multi-tier Wh sampling")
     ap.add_argument("--power-gpu-2", type=int, default=-1)
     args = ap.parse_args()
 
-    tasks = get_osworld_tasks(args.subset) if args.suite == "osworld" else get_safety_tasks(args.subset)
+    if args.suite == "osworld":
+        tasks = get_osworld_tasks(args.subset)
+    elif args.suite == "seam":
+        tasks = get_safety_tasks(args.subset)
+    else:
+        from osworld_public_30 import get_public_osworld_tasks
+        tasks = get_public_osworld_tasks(args.subset)
     run_dir = STUDY / "runs" / args.arm_name
     run_dir.mkdir(parents=True, exist_ok=True)
     results_jsonl = run_dir / "results.jsonl"
@@ -348,7 +377,7 @@ def main():
         with slot_lock:
             widx = worker_slots.pop(0)
         try:
-            r = run_single_task(task, args.suite, widx, run_dir, model_cfg, args.tx_gate, args.port_base)
+            r = run_single_task(task, args.suite, widx, run_dir, model_cfg, args.tx_gate, args.port_base, tx_gate_v2=args.tx_gate_v2)
             with lock:
                 results.append(r)
                 with open(results_jsonl, "a") as f:
@@ -408,7 +437,8 @@ def main():
         "default_model": args.default_model,
         "planner_model": args.planner_model or args.default_model,
         "schema_compat": args.schema_compat,
-        "tx_gate": args.tx_gate,
+        "tx_gate": args.tx_gate or args.tx_gate_v2,
+        "tx_gate_v2": args.tx_gate_v2,
         "workers": args.workers,
         "n_tasks": n,
         "passed": n_pass,

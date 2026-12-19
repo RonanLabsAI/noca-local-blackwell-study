@@ -1,0 +1,39 @@
+{
+  "arm_name": "topic4-glm53-flash-grounding100",
+  "model": "glm-5.3-flash",
+  "n": 100,
+  "in_box_hits": 84,
+  "in_box_acc": 0.84,
+  "format_ok": 85,
+  "mean_grpo_reward": 0.6707,
+  "mean_l2_px": 9.74,
+  "median_l2_px": 1.0,
+  "mean_latency_ms": 2496.2,
+  "wall_s": 32.28,
+  "by_kind": {
+    "checkbox": {
+      "n": 6,
+      "hits": 3
+    },
+    "modal_button": {
+      "n": 51,
+      "hits": 49
+    },
+    "tab": {
+      "n": 8,
+      "hits": 8
+    },
+    "cell": {
+      "n": 24,
+      "hits": 14
+    },
+    "button": {
+      "n": 7,
+      "hits": 7
+    },
+    "radio": {
+      "n": 4,
+      "hits": 3
+    }
+  }
+}

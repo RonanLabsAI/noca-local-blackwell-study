@@ -1,0 +1,21 @@
+{
+  "total_turns": 169,
+  "tiers": {
+    "strong": 114,
+    "weak": 55
+  },
+  "weak_pct": 32.54,
+  "strong_pct": 67.46,
+  "reasons": {
+    "planner_or_assessor": 30,
+    "default_weak_actor": 55,
+    "tool_error_or_stale": 28,
+    "visual_noop": 32,
+    "fallback_default_weak_actor_http": 1,
+    "visual_geometry": 22,
+    "deep_horizon_turn": 1
+  },
+  "coords_rescaled": 15,
+  "compacted_imgs": 226,
+  "http400": 0
+}

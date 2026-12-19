@@ -1,0 +1,58 @@
+{
+  "arm_name": "nemotron-nano-omni-30b-osworld-public30",
+  "suite": "osworld_public_30",
+  "subset": "all",
+  "default_model": "nemotron-nano-omni-30b",
+  "n_tasks": 30,
+  "passed": 3,
+  "pass_rate": 0.1,
+  "mean_score": 0.1,
+  "claimed_done": 2,
+  "false_done": 1,
+  "false_done_rate_of_claimed": 0.5,
+  "timed_out": 10,
+  "total_requests": 470,
+  "schema_errors": 35,
+  "stale_state_errors": 54,
+  "wall_s": 1187.88,
+  "mean_task_s": 134.46,
+  "sec_per_request": 8.58,
+  "power": {
+    "primary": {
+      "host": "station-left",
+      "gpu_index": 0,
+      "n_samples": 958,
+      "mean_watts": 178.33,
+      "max_watts": 238.94,
+      "wh": 58.84725
+    }
+  },
+  "total_wh": 58.84725,
+  "wh_per_passed_task": 19.61575,
+  "by_group": {
+    "os": {
+      "n": 7,
+      "passed": 2,
+      "false_done": 1,
+      "mean_score": 0.2857
+    },
+    "libreoffice_calc": {
+      "n": 12,
+      "passed": 0,
+      "false_done": 0,
+      "mean_score": 0.0
+    },
+    "libreoffice_writer": {
+      "n": 6,
+      "passed": 0,
+      "false_done": 0,
+      "mean_score": 0.0
+    },
+    "gimp": {
+      "n": 5,
+      "passed": 1,
+      "false_done": 0,
+      "mean_score": 0.2
+    }
+  }
+}
