@@ -3,8 +3,8 @@
 - **Date:** December 19, 2026 (PT)
 - **Principal Investigator:** Stephen J. Ronan, MD — RonanLabs (Blackhawk, CA)
 - **Upstream Pin:** `NVIDIA/NOCA` v0.0.1 (`c0b61d3ed4c209803c2dbb524343b788b86af27a`)
-- **Total Completed Arms:** **36 arms**, **1,161 total executions** (`961` isolated Ubuntu 24.04 desktop container tasks + `200` disjoint synthetic pixel-grounding frames + `1,000` live Unix Domain Socket `policy_commit` microbenchmark requests), **0 bytes cloud egress**, **0 real PHI**
-- **Upstream Reproducible Issues Filed:** `NVIDIA/NOCA#65` (audit short-key redactor), `NVIDIA/NOCA#66` (opt-in `FlatActionSchema`); new candidate `#67` (`[0..1000]` normalized coordinate-frame adapter for Gemma-4 / PaliGemma / Qwen-VL model families)
+- **Total Completed Arms:** **34 arms**, **1,130 total task and grounding executions** (`930` isolated Ubuntu 24.04 desktop container tasks + `200` disjoint synthetic pixel-grounding frames), plus **1,000** live Unix Domain Socket `policy_commit` microbenchmark requests (not included in the execution total), **0 bytes cloud egress**, **0 real PHI**
+- **Upstream Reproducible Issues Filed:** `NVIDIA/NOCA#65` (audit short-key redactor), `NVIDIA/NOCA#66` (opt-in `FlatActionSchema`), `NVIDIA/NOCA#67` (`[0..1000]` normalized coordinate-frame adapter for Gemma-4 / PaliGemma / Qwen-VL model families)
 
 ---
 

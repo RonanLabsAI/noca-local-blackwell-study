@@ -2,7 +2,7 @@
 
 **Local open-weight VLMs, 1-Hz Watt-hour Pareto curves, modality-aware single-Station escalation (`LEASH`), and cross-screen clinical safety (`SEAM-24` + `tx_gate`) on unmodified `NVIDIA/NOCA v0.0.1` (`c0b61d3`).**
 
-- **1,161 isolated Ubuntu 24.04 desktop task & grounding executions** across **36 experimental arms** (`961` full container tasks + `200` unseen desktop grounding frames + `1,000` Unix Domain Socket `policy_commit` latency trials)
+- **1,130 isolated Ubuntu 24.04 desktop task & grounding executions** across **34 experimental arms** (`930` full container tasks + `200` unseen desktop grounding frames). A separate **1,000**-request Unix Domain Socket `policy_commit` latency microbenchmark is not included in that total.
 - **100% on-premises open-weight VLMs** (`Nemotron-3-Nano-Omni-30B-A3B`, `Gemma-4-31B-IT-NVFP4`, `Nemotron-3.5-Super-VL-120B-A12B-NVFP4`, `GLM-5.3-Flash-NVFP4`) — **zero cloud API calls**
 - **Zero real PHI** — all clinical and aviation safety tasks are strictly synthetic
 - **Upstream reproducible issues filed on `NVIDIA/NOCA`:** [`#65`](https://github.com/NVIDIA/NOCA/issues/65) (audit short-key redactor), [`#66`](https://github.com/NVIDIA/NOCA/issues/66) (opt-in `FlatActionSchema`), [`#67`](https://github.com/NVIDIA/NOCA/issues/67) (`[0..1000]` normalized coordinate-frame adapter)
@@ -34,6 +34,7 @@ Evaluated inside `noca-target:ubuntu2404` (`DISPLAY=:1`, 24-request budget, 210s
 | Configuration | Hardware | Pass (`N=30`) | `os` (7) | `writer` (6) | `gimp` (5) | `calc` (12) | Timeouts | Wall Time | Total Wh | Wh/Pass |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Nemotron-3-Nano-Omni-30B** | RTX PRO 6000 | **3/30 (10.0%)** | 2/7 | 0/6 | 1/5 | 0/12 | 10 | 1,187.9 s | 58.85 Wh | 19.62 |
+| **Gemma-4-31B + `[0..1000]` CoordFix + Compaction** | RTX PRO 6000 | **4/30 (13.3%)** | 3/7 | 0/6 | 1/5 | 0/12 | 2 | 912.8 s | 75.57 Wh | 18.89 |
 | **Gemma-4-31B-IT-NVFP4** | RTX PRO 6000 | **5/30 (16.7%)** | 4/7 | 0/6 | 1/5 | 0/12 | 0 | 793.9 s | 65.12 Wh | 13.02 |
 | **GLM-5.3-Flash-NVFP4** (321B) | GB300 (256 GB) | **9/30 (30.0%)** | 5/7 | 1/6 | **3/5** | 0/12 | 9 | 1,325.1 s | 277.21 Wh | 30.80 |
 | **Modality-LEASH (`Gemma-4 -> GLM-5.3`)** | **RTX 6000 + GB300** | **9/30 (30.0%)** | **5/7** | **2/6** | 2/5 | 0/12 | **5** | **1,159.2 s** | **266.14 Wh** | **29.57** |
@@ -48,7 +49,7 @@ Evaluated inside `noca-target:ubuntu2404` (`DISPLAY=:1`, 24-request budget, 210s
 
 ## Repository Contents
 
-- [reports/ARXIV-DATA-BUNDLE.md](reports/ARXIV-DATA-BUNDLE.md) — complete arXiv upgrade bundle (36 arms, 1,161 executions, zero-asterisk Table 25, official OSWorld-30, `tx_gate` v2, and all 4 novel-topic pilots)
+- [reports/ARXIV-DATA-BUNDLE.md](reports/ARXIV-DATA-BUNDLE.md) — complete arXiv upgrade bundle (34 arms, 1,130 task and grounding executions, zero-asterisk Table 25, official OSWorld-30, `tx_gate` v2, and all 4 novel-topic pilots)
 - [reports/FINAL-REPORT.md](reports/FINAL-REPORT.md) — initial Phases 0–4 technical report
 - [research-roadmap/](research-roadmap/) — 4 preregistered next-gen research blueprints (`01-visual-diff-leash.md`, `02-jointserve-kv-compaction.md`, `03-cliniccua-seam100-spec.md`, `04-gb300-to-sidecar-grounding-distill.md`)
 - [reports/UPSTREAM-ISSUES-NOCA.md](reports/UPSTREAM-ISSUES-NOCA.md) — reproducible `NVIDIA/NOCA` v0.0.1 local-deployment findings
