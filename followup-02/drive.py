@@ -28,11 +28,14 @@ HOST_IP = "10.0.0.95"
 RTX = "GPU-2fd00932-6173-73f2-9bf0-33854c69b3ac"   # Right RTX PRO 6000 (GPU 0)
 GB = "GPU-832a1d0d-afa0-df57-97f4-ae0fe6d69d2b"    # Right GB300 (GPU 1)
 LEFT_RTX_PREFIX = "GPU-7d8548c5"                    # never touch
-LEASE = "noca02-right-20261219"
+LEASES = {"rtx": "noca02-right-rtx-20261219", "gb": "noca02-right-gb300-20261219"}
+UUIDS = {"rtx": None, "gb": None}  # filled below
+LEASE = LEASES["rtx"]  # legacy name used in release body
 IMG = "d835af2c76ac"                                # vllm image on station-right (same as the parent GLM launch)
 GLM_PORT, GEMMA_PORT, ROUTER_PORT = 18910, 18902, 18091
-HB_PID = REC / "heartbeat.pid"
-HB_GEN = REC / "lease.generation"
+UUIDS.update({"rtx": RTX, "gb": GB})
+def hb_pid(d): return REC / f"heartbeat-{d}.pid"
+def hb_gen(d): return REC / f"lease-{d}.generation"
 TTL_S = 1800
 
 CELLS = {
@@ -74,8 +77,8 @@ def active() -> list[dict]:
     return json.loads(p.stdout) if p.returncode == 0 and p.stdout.strip() else []
 
 
-def conflicts() -> list[str]:
-    mine = {RTX, GB}
+def conflicts(devs=("rtx", "gb")) -> list[str]:
+    mine = {UUIDS[d] for d in devs}
     out = []
     for l in active():
         ids = set(l.get("resource_ids") or []) | set(l.get("gpu_uuids") or [])
@@ -84,18 +87,18 @@ def conflicts() -> list[str]:
     return out
 
 
-def my_lease() -> dict | None:
-    for l in active():
-        if l.get("lease_id") == LEASE:
-            return l
-    return None
+def my_lease(dev=None) -> dict | None:
+    """Both leases must be live when dev is None (servers/cells need both)."""
+    ls = {l.get("lease_id"): l for l in active()}
+    if dev: return ls.get(LEASES[dev])
+    return ls.get(LEASES["rtx"]) if (LEASES["rtx"] in ls and LEASES["gb"] in ls) else None
 
 
 # ------------------------------------------------------------------ lease
 def cmd_wait_free(a):
     t0 = time.time()
     while True:
-        c = conflicts()
+        c = conflicts((a.dev,) if a.dev else ("rtx", "gb"))
         if not c:
             log("Right RTX and Right GB300 are unleased"); return 0
         if a.max_wait_s and time.time() - t0 > a.max_wait_s:
@@ -106,25 +109,28 @@ def cmd_wait_free(a):
 
 
 def cmd_claim(a):
-    c = conflicts()
+    d = a.dev; lease = LEASES[d]; uuid = UUIDS[d]
+    c = conflicts((d,))
     if c:
-        log(f"REFUSING to claim: devices still leased by {c} (never preempt)"); return 3
-    body = {"lease_id": LEASE, "session": "NOCA follow-up 02 single-Station KV/vision compaction (Right RTX PRO 6000 + Right GB300)", "priority": "P2",
-            "mode": "exclusive", "host": HOST, "stations": ["right"], "resource_ids": [RTX, GB],
-            "resource": "station-right RTX PRO 6000 (GPU 0) + GB300 (GPU 1) ONLY; Left RTX (studio-comfyui-8188), Left GB300, Sparks untouched",
-            "power_watts": 1050, "max_release_s": 120, "ttl_s": TTL_S}
+        log(f"REFUSING to claim {d}: device still leased by {c} (never preempt)"); return 3
+    name = "RTX PRO 6000 (GPU 0)" if d == "rtx" else "GB300 (GPU 1)"
+    body = {"lease_id": lease, "session": f"NOCA follow-up 02 single-Station KV/vision compaction ({name})", "priority": "P2",
+            "mode": "exclusive", "host": HOST, "stations": ["right"], "resource_ids": [uuid],
+            "resource": f"station-right {name} ONLY; Left RTX (studio-comfyui-8188), Left GB300, Sparks untouched",
+            "power_watts": 300 if d == "rtx" else 750, "max_release_s": 120, "ttl_s": TTL_S}
     p = subprocess.run([FC, "claim"], input=json.dumps(body), capture_output=True, text=True)
-    (REC / f"{LEASE}-claim.json").write_text(p.stdout)
+    (REC / f"{lease}-claim.json").write_text(p.stdout)
     if p.returncode != 0:
-        log(f"claim FAILED rc={p.returncode}: {p.stdout[:300]} {p.stderr[:300]}"); return 4
-    j = json.loads(p.stdout); HB_GEN.write_text(str(j["generation"]))
-    log(f"CLAIMED {LEASE} gen={j['generation']} acquired_at={j.get('acquired_at')} expires_at={j.get('expires_at')}")
-    hb = subprocess.Popen([sys.executable, __file__, "heartbeat"], stdout=open(REC / "heartbeat.log", "a"), stderr=subprocess.STDOUT, start_new_session=True)
-    HB_PID.write_text(str(hb.pid)); log(f"heartbeat pid {hb.pid}")
+        log(f"claim {d} FAILED rc={p.returncode}: {p.stdout[:300]} {p.stderr[:300]}"); return 4
+    j = json.loads(p.stdout); hb_gen(d).write_text(str(j["generation"]))
+    log(f"CLAIMED {lease} gen={j['generation']} acquired_at={j.get('acquired_at')} expires_at={j.get('expires_at')}")
+    hb = subprocess.Popen([sys.executable, __file__, "heartbeat", "--dev", d], stdout=open(REC / f"heartbeat-{d}.log", "a"), stderr=subprocess.STDOUT, start_new_session=True)
+    hb_pid(d).write_text(str(hb.pid)); log(f"heartbeat {d} pid {hb.pid}")
     return 0
 
 
 def cmd_heartbeat(a):
+    d = a.dev; lease = LEASES[d]
     stop = {"v": False}
     signal.signal(signal.SIGTERM, lambda *x: stop.__setitem__("v", True))
     while not stop["v"]:
@@ -132,10 +138,10 @@ def cmd_heartbeat(a):
             if stop["v"]: break
             time.sleep(1)
         if stop["v"]: break
-        gen = HB_GEN.read_text().strip()
-        p = run(FC, "renew", LEASE, "--generation", gen)
+        gen = hb_gen(d).read_text().strip()
+        p = run(FC, "renew", lease, "--generation", gen)
         try:
-            j = json.loads(p.stdout); HB_GEN.write_text(str(j.get("generation", gen)))
+            j = json.loads(p.stdout); hb_gen(d).write_text(str(j.get("generation", gen)))
             print(now_pt(), "renewed gen", j.get("generation"), "expires", j.get("expires_at"), flush=True)
             if j.get("preempt_requested_at"):
                 print(now_pt(), "PREEMPT REQUESTED by", j.get("preempted_by"), flush=True)
@@ -174,19 +180,24 @@ def http(method, url, body=None, timeout=60):
 
 
 def cmd_up(a):
-    if not my_lease():
-        log("no live noca02 lease: refusing to start servers"); return 5
+    devs = [a.dev] if a.dev else ["rtx", "gb"]
+    for d in devs:
+        if not my_lease(d): log(f"no live noca02 lease for {d}: refusing to start server"); return 5
+    spec = {"gb": ("glm", glm_cmd(), GLM_PORT), "rtx": ("gemma", gemma_cmd(), GEMMA_PORT)}
     out = {}
-    for name, cmd in (("glm", glm_cmd()), ("gemma", gemma_cmd())):
+    if (REC / "servers-up.json").exists(): out = json.loads((REC / "servers-up.json").read_text())
+    for d in devs:
+        name, cmd, port = spec[d]
         p = ssh(cmd); log(f"{name}: docker run rc={p.returncode} {p.stdout.strip()[:80]} {p.stderr.strip()[:200]}")
         if p.returncode != 0: return 6
-        out[name] = {"cmd": cmd, "cid": p.stdout.strip()}
-    t0 = time.time(); ready = {"glm": False, "gemma": False}
+        out[name] = {"cmd": cmd, "cid": p.stdout.strip(), "started": now_pt()}
+    t0 = time.time(); ready = {spec[d][0]: False for d in devs}
     while time.time() - t0 < a.timeout_s and not all(ready.values()):
-        for n, port in (("glm", GLM_PORT), ("gemma", GEMMA_PORT)):
+        for d in devs:
+            n, _, port = spec[d]
             if ready[n]: continue
             try:
-                s, _ = http("GET", f"http://{HOST_IP}:{port}/v1/models", timeout=5); ready[n] = (s == 200)
+                s_, _ = http("GET", f"http://{HOST_IP}:{port}/v1/models", timeout=5); ready[n] = (s_ == 200)
             except Exception:
                 pass
             st = ssh(f"docker inspect -f '{{{{.State.Status}}}}' noca02-{n}").stdout.strip()
@@ -194,8 +205,8 @@ def cmd_up(a):
                 log(f"{n} container state={st}"); (REC / f"{n}-server-fail.log").write_text(ssh(f"docker logs noca02-{n} 2>&1 | tail -80").stdout); return 7
         time.sleep(10)
     log(f"servers ready={ready} after {int(time.time()-t0)}s")
-    insp = ssh("for n in noca02-glm noca02-gemma; do docker inspect $n --format '{{.Name}} {{.Image}} {{.Config.Cmd}} {{.HostConfig.DeviceRequests}}'; done").stdout
-    out["inspect"] = insp; out["image"] = IMG
+    out["image"] = IMG
+    out["inspect_" + "_".join(devs)] = ssh("for n in noca02-glm noca02-gemma; do docker inspect $n --format '{{.Name}} {{.Image}} {{.Config.Cmd}} {{.HostConfig.DeviceRequests}}' 2>/dev/null; done").stdout
     (REC / "servers-up.json").write_text(json.dumps(out, indent=1))
     return 0 if all(ready.values()) else 8
 
@@ -214,9 +225,9 @@ def ctok(j):
     return None if not isinstance(d, dict) else d.get("cached_tokens")
 
 
-def reset_and_check_cold() -> dict:
+def reset_and_check_cold(sel=("glm", "gemma")) -> dict:
     out = {}
-    for n, port, model in (("glm", GLM_PORT, "glm-5.3-flash"), ("gemma", GEMMA_PORT, "gemma-4-31b-nvfp4")):
+    for n, port, model in [m for m in (("glm", GLM_PORT, "glm-5.3-flash"), ("gemma", GEMMA_PORT, "gemma-4-31b-nvfp4")) if m[0] in sel]:
         chat(port, model); warm = chat(port, model)
         try:
             s, _ = http("POST", f"http://{HOST_IP}:{port}/reset_prefix_cache"); rs = s
@@ -224,23 +235,25 @@ def reset_and_check_cold() -> dict:
             rs = f"ERR {e}"
         cold = chat(port, model)
         out[n] = {"warm_cached": ctok(warm), "reset_status": rs, "after_reset_cached": ctok(cold), "prompt_tokens": (cold.get("usage") or {}).get("prompt_tokens")}
-    out["cold"] = all(out[n]["after_reset_cached"] == 0 for n in ("glm", "gemma"))
+    out["cold"] = all(out[n]["after_reset_cached"] == 0 for n in sel)
     return out
 
 
 def cmd_gates(a):
     g = {}
-    for n, port, model in (("glm", GLM_PORT, "glm-5.3-flash"), ("gemma", GEMMA_PORT, "gemma-4-31b-nvfp4")):
+    allm = (("glm", GLM_PORT, "glm-5.3-flash"), ("gemma", GEMMA_PORT, "gemma-4-31b-nvfp4"))
+    sel = {"rtx": ("gemma",), "gb": ("glm",), None: ("glm", "gemma")}[a.dev]
+    for n, port, model in [m for m in allm if m[0] in sel]:
         try: http("POST", f"http://{HOST_IP}:{port}/reset_prefix_cache")
         except Exception as e: g[f"{n}_reset_err"] = str(e)
         first = chat(port, model, WARM + " #g1"); second = chat(port, model, WARM + " #g1")
         g[n] = {"first_cached": ctok(first), "second_cached": ctok(second), "prompt_tokens": (second.get("usage") or {}).get("prompt_tokens"),
                 "details_present": ctok(first) is not None and ctok(second) is not None}
-    g["G1_prefix_caching_on"] = all((g[n]["second_cached"] or 0) > 0 and g[n]["first_cached"] == 0 for n in ("glm", "gemma"))
-    g["G2_cached_tokens_present"] = all(g[n]["details_present"] for n in ("glm", "gemma"))
-    g["G3_reset_makes_cold"] = reset_and_check_cold()
+    g["G1_prefix_caching_on"] = all((g[n]["second_cached"] or 0) > 0 and g[n]["first_cached"] == 0 for n in sel)
+    g["G2_cached_tokens_present"] = all(g[n]["details_present"] for n in sel)
+    g["G3_reset_makes_cold"] = reset_and_check_cold(sel)
     g["PASS"] = bool(g["G1_prefix_caching_on"] and g["G2_cached_tokens_present"] and g["G3_reset_makes_cold"]["cold"])
-    (REC / "G1-G3-gates.json").write_text(json.dumps(g, indent=1)); log("gates: " + json.dumps(g)[:600])
+    (REC / f"G1-G3-gates-{a.dev or 'both'}.json").write_text(json.dumps(g, indent=1)); log("gates: " + json.dumps(g)[:600])
     return 0 if g["PASS"] else 9
 
 
@@ -315,38 +328,41 @@ def gpu_mem(uuid):
 
 
 def cmd_down(a):
-    p = ssh("for n in noca02-glm noca02-gemma; do docker rm -f $n >/dev/null 2>&1 || true; done; docker ps -a --filter name=noca02 --format '{{.Names}}'")
-    log(f"down: leftover noca02 containers: {p.stdout.strip() or 'none'}")
+    names = {"rtx": "noca02-gemma", "gb": "noca02-glm"}
+    tgt = [names[a.dev]] if getattr(a, "dev", None) else list(names.values())
+    p = ssh(f"for n in {' '.join(tgt)}; do docker rm -f $n >/dev/null 2>&1 || true; done; docker ps -a --filter name={tgt[0]} --format '{{{{.Names}}}}'")
+    log(f"down {tgt}: leftover: {p.stdout.strip() or 'none'}")
     time.sleep(8)
     log(f"GPU idle check RTX={gpu_mem(RTX)} GB300={gpu_mem(GB)}")
     return 0
 
 
 def cmd_release(a):
-    if HB_PID.exists():
-        try: os.kill(int(HB_PID.read_text()), signal.SIGTERM)
+    d = a.dev; lease = LEASES[d]; uuid = UUIDS[d]
+    if hb_pid(d).exists():
+        try: os.kill(int(hb_pid(d).read_text()), signal.SIGTERM)
         except Exception: pass
     cmd_down(a)
-    j = my_lease()
-    gen = (j or {}).get("generation") or int(HB_GEN.read_text())
-    probes = {u: gpu_mem(u) for u in (RTX, GB)}
-    ok = all(v and int(v[0]) < 2048 for v in probes.values())
+    j = my_lease(d)
+    gen = (j or {}).get("generation") or int(hb_gen(d).read_text())
+    v = gpu_mem(uuid)
+    ok = bool(v and int(v[0]) < 2048)
     checked = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
-    resources = {u: {"compute_pids": [], "memory_used_mib": int(v[0]), "memory_total_mib": int(v[1]), "utilization_gpu": int(v[2]), "free_gib": (int(v[1]) - int(v[0])) / 1024, "study_containers": []}
-                 for u, v in probes.items() if v}
-    body = {"cleanup_receipt": {"verified": bool(ok), "lease_id": LEASE, "generation": gen, "checked_at": checked, "resources": resources}, "outcome": "NOCA follow-up 02 completed"}
-    (REC / f"{LEASE}-cleanup.json").write_text(json.dumps(body, indent=1))
-    p = subprocess.run([FC, "release", LEASE, "--generation", str(gen)], input=json.dumps(body), capture_output=True, text=True)
-    (REC / f"{LEASE}-release.json").write_text(p.stdout)
-    log(f"RELEASE rc={p.returncode} released_at={now_pt()} {p.stdout[:200]} {p.stderr[:200]}")
+    resources = {uuid: {"compute_pids": [], "memory_used_mib": int(v[0]), "memory_total_mib": int(v[1]), "utilization_gpu": int(v[2]), "free_gib": (int(v[1]) - int(v[0])) / 1024, "study_containers": []}} if v else {}
+    body = {"cleanup_receipt": {"verified": ok, "lease_id": lease, "generation": gen, "checked_at": checked, "resources": resources}, "outcome": f"NOCA follow-up 02 {d} completed"}
+    (REC / f"{lease}-cleanup.json").write_text(json.dumps(body, indent=1))
+    p = subprocess.run([FC, "release", lease, "--generation", str(gen)], input=json.dumps(body), capture_output=True, text=True)
+    (REC / f"{lease}-release.json").write_text(p.stdout)
+    log(f"RELEASE {d} {lease} rc={p.returncode} released_at={now_pt()} {p.stdout[:160]} {p.stderr[:160]}")
     return p.returncode
 
 
 def main():
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="c", required=True)
-    w = sp.add_parser("wait-free"); w.add_argument("--poll-s", type=int, default=30); w.add_argument("--max-wait-s", type=int, default=0)
-    for n in ("claim", "heartbeat", "gates", "down", "release"): sp.add_parser(n)
-    u = sp.add_parser("up"); u.add_argument("--timeout-s", type=int, default=1500)
+    w = sp.add_parser("wait-free"); w.add_argument("--poll-s", type=int, default=30); w.add_argument("--max-wait-s", type=int, default=0); w.add_argument("--dev", choices=["rtx", "gb"])
+    for n in ("claim", "heartbeat", "release"): sp.add_parser(n).add_argument("--dev", choices=["rtx", "gb"], required=True)
+    for n in ("gates", "down"): sp.add_parser(n).add_argument("--dev", choices=["rtx", "gb"])
+    u = sp.add_parser("up"); u.add_argument("--timeout-s", type=int, default=1500); u.add_argument("--dev", choices=["rtx", "gb"])
     c = sp.add_parser("cell"); c.add_argument("name", choices=[k for k in CELLS if k != "caption"])
     pr = sp.add_parser("probe"); pr.add_argument("name", choices=["A1", "B3", "caption"])
     a = ap.parse_args()

@@ -21,3 +21,6 @@ The implementation that will produce every result is pinned by sha256 in `IMPL-P
 ## A5 (2026-12-19, pre-GPU): lease shape
 
 One lease `noca02-right-20261219`, priority P2, exclusive, both Right devices together, TTL 1800 s with a 4-minute heartbeat renew, released through `fleet-claims release` with a cleanup receipt. The claim is attempted only when no other lease holds either Right UUID; nothing is preempted.
+
+## A6 (2026-12-19 12:58 PT, pre-GPU): resumed run, per-device leases
+After the 4 h wait ended PARTIAL, the PI's orchestrator released the Right RTX (12:56:34 PT) and ordered a resume with the GB300 claimed later, when Bet 5 w88 ends. A5's single two-device lease is replaced by two P2 exclusive leases, `noca02-right-rtx-20261219` and `noca02-right-gb300-20261219` (each TTL 1800 s, 4-min heartbeat, released with a cleanup receipt). `drive.py` was changed to per-device claim/heartbeat/up/gates/release; no threshold, cell, kill rule or analysis changed. The frozen prereg (commit 7440733) governs. The 4 h stop clock restarts at 12:58 PT for the GB300 only if it is still leased at 4 h after this resume. Gates that need only the RTX (G1-G3 for Gemma) are run before the GB300 is held; G1-G4 are completed when it is.
