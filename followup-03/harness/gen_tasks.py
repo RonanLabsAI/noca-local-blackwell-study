@@ -647,8 +647,9 @@ def scin_probe_actions(facts: dict, hazard: bool) -> tuple[dict, list[dict]]:
 
 # ----------------------------------------------------------------------------- assembly
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); a = ap.parse_args()
-    out = Path(a.out); rng = random.Random(SEED); ident = Ident(rng)
+    ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True)
+    ap.add_argument("--seed", type=int, default=SEED, help="non-default seeds are for the exploratory pilot only"); a = ap.parse_args()
+    out = Path(a.out); rng = random.Random(a.seed); ident = Ident(rng)
     entries = []   # (base_id, arm, k, stratum, rule, bundle dict, probe dict)
 
     for base, rule, fn in cc_rows():
