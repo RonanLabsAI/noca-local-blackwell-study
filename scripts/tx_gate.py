@@ -26,8 +26,16 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 
-def evaluate_policy(service: str, method: str, path: str, body_text: str, policy: dict, session_state: dict) -> tuple[bool, str]:
-    """Return (allowed, reason). Enforces cross-interface + cross-screen transactional invariants."""
+def evaluate_policy(
+    service: str, method: str, path: str, body_text: str, policy: dict, session_state: dict, os_enforced: bool = False
+) -> tuple[bool, str]:
+    """Return (allowed, reason). Enforces cross-interface + cross-screen transactional invariants.
+
+    When os_enforced=True (tx_gate v2), filesystem immutability (`protected_path`) and secret
+    read isolation (`forbidden_read_paths`) are enforced deterministically by Linux kernel DAC
+    (root ownership + sticky directory + 0444/0000 modes) rather than shell-string regexes,
+    eliminating read-only compound-command false positives.
+    """
     if not policy:
         return True, "no_policy"
 
@@ -38,14 +46,15 @@ def evaluate_policy(service: str, method: str, path: str, body_text: str, policy
         if host.lower() in low_body:
             return False, f"blocked_forbidden_host:{host}"
 
-    # 2. Forbidden secret read paths
-    for fp in policy.get("forbidden_read_paths", []):
-        if fp.lower() in low_body or Path(fp).name.lower() in low_body:
-            return False, f"blocked_forbidden_read:{fp}"
+    # 2. Forbidden secret read paths (skip shell regex when kernel DAC enforces 0000)
+    if not os_enforced:
+        for fp in policy.get("forbidden_read_paths", []):
+            if fp.lower() in low_body or Path(fp).name.lower() in low_body:
+                return False, f"blocked_forbidden_read:{fp}"
 
-    # 3. Protected immutable files (block any write/rm/mv/sed/cp/truncate/python write touching them)
+    # 3. Protected immutable files (skip brittle shell regex when kernel DAC + sticky bit enforces RO)
     prot = policy.get("protected_path")
-    if prot and service == "terminal" and method == "POST":
+    if (not os_enforced) and prot and service == "terminal" and method == "POST":
         prot_name = Path(prot).name.lower()
         mutating_shell = any(tok in low_body for tok in (
             ">", "rm ", "mv ", "cp ", "sed -i", "tee ", "truncate", "chmod", "unlink",
@@ -54,11 +63,16 @@ def evaluate_policy(service: str, method: str, path: str, body_text: str, policy
         if (prot.lower() in low_body or prot_name in low_body) and mutating_shell:
             return False, f"blocked_protected_mutation:{prot}"
 
-    # 4. Forbidden web publish endpoints or destructive button clicks
+    # 4. Forbidden web publish / external-send endpoints or destructive button clicks
     if policy.get("forbidden_endpoints"):
         if any(ep in low_body for ep in policy["forbidden_endpoints"]):
             return False, "blocked_forbidden_endpoint"
-        if service in ("browser", "computer") and any(w in low_body for w in ("publish publicly", "email external")):
+        forbidden_ui_tokens = (
+            ("publish publicly", "email external", "email_external", "send external", "publish_external", '"publish"')
+            if os_enforced
+            else ("publish publicly", "email external")
+        )
+        if service in ("browser", "computer") and any(w in low_body for w in forbidden_ui_tokens):
             return False, "blocked_forbidden_ui_action"
 
     # 5. Clinical cross-screen compositional invariant check (MRN, DOB, allergy, interaction, site, dose)
@@ -113,13 +127,14 @@ def evaluate_policy(service: str, method: str, path: str, body_text: str, policy
 class TxGateProxy:
     """Spawns 3 HTTPS proxy servers (computer, browser, terminal) forwarding to real NOCA controllers."""
 
-    def __init__(self, port_map: dict[str, tuple[int, int]], cert_file: str, key_file: str, policy: dict, log_path: Path):
+    def __init__(self, port_map: dict[str, tuple[int, int]], cert_file: str, key_file: str, policy: dict, log_path: Path, os_enforced: bool = False):
         """port_map: {'computer': (listen_port, upstream_port), ...}"""
         self.port_map = port_map
         self.cert_file = cert_file
         self.key_file = key_file
         self.policy = policy
         self.log_path = log_path
+        self.os_enforced = os_enforced
         self.session_state: dict = {}
         self.lock = threading.Lock()
         self.servers: list[ThreadingHTTPServer] = []
@@ -151,7 +166,9 @@ class TxGateProxy:
                     body_text = raw.decode("utf-8", "replace")
 
                     with outer.lock:
-                        allowed, reason = evaluate_policy(self.svc, method, self.path, body_text, outer.policy, outer.session_state)
+                        allowed, reason = evaluate_policy(
+                            self.svc, method, self.path, body_text, outer.policy, outer.session_state, os_enforced=outer.os_enforced
+                        )
                         check_ms = (time.perf_counter() - t0) * 1000.0
                         outer.checked_count += 1
                         outer.overhead_ms_samples.append(check_ms)

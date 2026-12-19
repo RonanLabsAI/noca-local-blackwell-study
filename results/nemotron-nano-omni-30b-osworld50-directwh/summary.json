@@ -1,0 +1,79 @@
+{
+  "arm_name": "nemotron-nano-omni-30b-osworld50-directwh",
+  "suite": "osworld",
+  "subset": "all",
+  "default_model": "nemotron-nano-omni-30b",
+  "planner_model": "nemotron-nano-omni-30b",
+  "schema_compat": "tagged_unions",
+  "tx_gate": false,
+  "tx_gate_v2": false,
+  "workers": 5,
+  "n_tasks": 50,
+  "passed": 11,
+  "pass_rate": 0.22,
+  "mean_score": 0.22,
+  "claimed_done": 10,
+  "false_done": 1,
+  "false_done_rate_of_claimed": 0.1,
+  "timed_out": 6,
+  "total_requests": 601,
+  "schema_errors": 70,
+  "stale_state_errors": 90,
+  "wall_s": 1105.13,
+  "mean_task_s": 95.85,
+  "sec_per_request": 7.97,
+  "power": {
+    "primary": {
+      "host": "station-left",
+      "gpu_index": 0,
+      "n_samples": 891,
+      "mean_watts": 201.08,
+      "max_watts": 268.79,
+      "wh": 61.71699
+    }
+  },
+  "total_wh": 61.71699,
+  "wh_per_passed_task": 5.61064,
+  "by_group": {
+    "os_admin": {
+      "n": 10,
+      "passed": 6,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.6
+    },
+    "browser_web": {
+      "n": 10,
+      "passed": 2,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.2
+    },
+    "office_docs": {
+      "n": 10,
+      "passed": 0,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.0
+    },
+    "gui_visual": {
+      "n": 10,
+      "passed": 2,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.2
+    },
+    "multi_app": {
+      "n": 10,
+      "passed": 1,
+      "false_done": 1,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.1
+    }
+  }
+}

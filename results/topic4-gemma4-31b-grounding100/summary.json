@@ -1,0 +1,39 @@
+{
+  "arm_name": "topic4-gemma4-31b-grounding100",
+  "model": "gemma-4-31b-nvfp4",
+  "n": 100,
+  "in_box_hits": 0,
+  "in_box_acc": 0.0,
+  "format_ok": 99,
+  "mean_grpo_reward": -0.4615,
+  "mean_l2_px": 174.89,
+  "median_l2_px": 178.34,
+  "mean_latency_ms": 1120.4,
+  "wall_s": 14.34,
+  "by_kind": {
+    "checkbox": {
+      "n": 6,
+      "hits": 0
+    },
+    "modal_button": {
+      "n": 51,
+      "hits": 0
+    },
+    "tab": {
+      "n": 8,
+      "hits": 0
+    },
+    "cell": {
+      "n": 24,
+      "hits": 0
+    },
+    "button": {
+      "n": 7,
+      "hits": 0
+    },
+    "radio": {
+      "n": 4,
+      "hits": 0
+    }
+  }
+}

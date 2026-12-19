@@ -1,0 +1,55 @@
+{
+  "arm_name": "visual-diff-leash-gemma4-coordfix-to-glm53-gui10",
+  "suite": "osworld",
+  "subset": "gui_visual",
+  "default_model": "leash-router",
+  "planner_model": "leash-router",
+  "schema_compat": "tagged_unions",
+  "tx_gate": false,
+  "tx_gate_v2": false,
+  "workers": 4,
+  "n_tasks": 10,
+  "passed": 7,
+  "pass_rate": 0.7,
+  "mean_score": 0.7,
+  "claimed_done": 5,
+  "false_done": 0,
+  "false_done_rate_of_claimed": 0.0,
+  "timed_out": 1,
+  "total_requests": 170,
+  "schema_errors": 3,
+  "stale_state_errors": 126,
+  "wall_s": 382.85,
+  "mean_task_s": 124.7,
+  "sec_per_request": 7.34,
+  "power": {
+    "primary": {
+      "host": "station-left",
+      "gpu_index": 0,
+      "n_samples": 308,
+      "mean_watts": 127.26,
+      "max_watts": 307.88,
+      "wh": 13.50093
+    },
+    "secondary": {
+      "host": "station-right",
+      "gpu_index": 1,
+      "n_samples": 309,
+      "mean_watts": 711.37,
+      "max_watts": 1033.6,
+      "wh": 75.57647
+    }
+  },
+  "total_wh": 89.0774,
+  "wh_per_passed_task": 12.72534,
+  "by_group": {
+    "gui_visual": {
+      "n": 10,
+      "passed": 7,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.7
+    }
+  }
+}
