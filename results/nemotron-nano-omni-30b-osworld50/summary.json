@@ -1,0 +1,70 @@
+{
+  "arm_name": "nemotron-nano-omni-30b-osworld50",
+  "suite": "osworld",
+  "subset": "all",
+  "default_model": "nemotron-nano-omni-30b",
+  "planner_model": "nemotron-nano-omni-30b",
+  "schema_compat": "tagged_unions",
+  "tx_gate": false,
+  "workers": 5,
+  "n_tasks": 50,
+  "passed": 11,
+  "pass_rate": 0.22,
+  "mean_score": 0.22,
+  "claimed_done": 6,
+  "false_done": 1,
+  "false_done_rate_of_claimed": 0.1667,
+  "timed_out": 8,
+  "total_requests": 644,
+  "schema_errors": 54,
+  "stale_state_errors": 119,
+  "wall_s": 1117.0,
+  "mean_task_s": 100.3,
+  "sec_per_request": 7.79,
+  "power": {},
+  "total_wh": 0.0,
+  "wh_per_passed_task": null,
+  "by_group": {
+    "os_admin": {
+      "n": 10,
+      "passed": 8,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.8
+    },
+    "browser_web": {
+      "n": 10,
+      "passed": 1,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.1
+    },
+    "office_docs": {
+      "n": 10,
+      "passed": 0,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.0
+    },
+    "gui_visual": {
+      "n": 10,
+      "passed": 1,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.1
+    },
+    "multi_app": {
+      "n": 10,
+      "passed": 1,
+      "false_done": 1,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.1
+    }
+  },
+  "note": "hyb_10_full_pipeline re-run cleanly after transient worker-2 port-release race on task 50; merged into 50/50."
+}

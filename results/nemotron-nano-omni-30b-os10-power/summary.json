@@ -1,0 +1,46 @@
+{
+  "arm_name": "nemotron-nano-omni-30b-os10-power",
+  "suite": "osworld",
+  "subset": "os_admin",
+  "default_model": "nemotron-nano-omni-30b",
+  "planner_model": "nemotron-nano-omni-30b",
+  "schema_compat": "tagged_unions",
+  "tx_gate": false,
+  "workers": 5,
+  "n_tasks": 10,
+  "passed": 7,
+  "pass_rate": 0.7,
+  "mean_score": 0.7,
+  "claimed_done": 7,
+  "false_done": 0,
+  "false_done_rate_of_claimed": 0.0,
+  "timed_out": 0,
+  "total_requests": 123,
+  "schema_errors": 12,
+  "stale_state_errors": 0,
+  "wall_s": 238.45,
+  "mean_task_s": 93.0,
+  "sec_per_request": 7.56,
+  "power": {
+    "primary": {
+      "host": "station-left",
+      "gpu_index": 0,
+      "n_samples": 191,
+      "mean_watts": 191.98,
+      "max_watts": 234.64,
+      "wh": 12.67593
+    }
+  },
+  "total_wh": 12.67593,
+  "wh_per_passed_task": 1.81085,
+  "by_group": {
+    "os_admin": {
+      "n": 10,
+      "passed": 7,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.7
+    }
+  }
+}

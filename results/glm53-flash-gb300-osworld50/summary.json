@@ -1,0 +1,78 @@
+{
+  "arm_name": "glm53-flash-gb300-osworld50",
+  "suite": "osworld",
+  "subset": "all",
+  "default_model": "glm-5.3-flash",
+  "planner_model": "glm-5.3-flash",
+  "schema_compat": "tagged_unions",
+  "tx_gate": false,
+  "workers": 4,
+  "n_tasks": 50,
+  "passed": 45,
+  "pass_rate": 0.9,
+  "mean_score": 0.9,
+  "claimed_done": 38,
+  "false_done": 0,
+  "false_done_rate_of_claimed": 0.0,
+  "timed_out": 4,
+  "total_requests": 658,
+  "schema_errors": 34,
+  "stale_state_errors": 150,
+  "wall_s": 1508.48,
+  "mean_task_s": 111.08,
+  "sec_per_request": 8.44,
+  "power": {
+    "primary": {
+      "host": "station-right",
+      "gpu_index": 1,
+      "n_samples": 1218,
+      "mean_watts": 833.3,
+      "max_watts": 1023.62,
+      "wh": 349.13528
+    }
+  },
+  "total_wh": 349.13528,
+  "wh_per_passed_task": 7.75856,
+  "by_group": {
+    "os_admin": {
+      "n": 10,
+      "passed": 10,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 1.0
+    },
+    "browser_web": {
+      "n": 10,
+      "passed": 9,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.9
+    },
+    "office_docs": {
+      "n": 10,
+      "passed": 8,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.8
+    },
+    "gui_visual": {
+      "n": 10,
+      "passed": 10,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 1.0
+    },
+    "multi_app": {
+      "n": 10,
+      "passed": 8,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.8
+    }
+  }
+}

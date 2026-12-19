@@ -1,0 +1,46 @@
+{
+  "arm_name": "nemotron-super-vl-gui10-ttl120",
+  "suite": "osworld",
+  "subset": "gui_visual",
+  "default_model": "nemotron-3.5-super-vl",
+  "planner_model": "nemotron-3.5-super-vl",
+  "schema_compat": "tagged_unions",
+  "tx_gate": false,
+  "workers": 3,
+  "n_tasks": 10,
+  "passed": 3,
+  "pass_rate": 0.3,
+  "mean_score": 0.3,
+  "claimed_done": 5,
+  "false_done": 2,
+  "false_done_rate_of_claimed": 0.4,
+  "timed_out": 4,
+  "total_requests": 131,
+  "schema_errors": 14,
+  "stale_state_errors": 77,
+  "wall_s": 556.26,
+  "mean_task_s": 139.88,
+  "sec_per_request": 10.68,
+  "power": {
+    "primary": {
+      "host": "station-left",
+      "gpu_index": 0,
+      "n_samples": 444,
+      "mean_watts": 282.76,
+      "max_watts": 305.58,
+      "wh": 43.65895
+    }
+  },
+  "total_wh": 43.65895,
+  "wh_per_passed_task": 14.55298,
+  "by_group": {
+    "gui_visual": {
+      "n": 10,
+      "passed": 3,
+      "false_done": 2,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.3
+    }
+  }
+}

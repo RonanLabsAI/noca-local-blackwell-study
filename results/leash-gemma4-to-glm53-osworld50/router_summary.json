@@ -1,0 +1,19 @@
+{
+  "total_turns": 687,
+  "tiers": {
+    "strong": 410,
+    "weak": 277
+  },
+  "weak_pct": 40.32,
+  "strong_pct": 59.68,
+  "reasons": {
+    "planner_or_assessor": 125,
+    "default_weak_actor": 277,
+    "tool_error_or_stale": 199,
+    "deep_horizon_turn": 76,
+    "candid_action_loop": 2,
+    "fallback_default_weak_actor_http": 8
+  },
+  "mean_weak_ms": 2099.2,
+  "mean_strong_ms": 7280.9
+}

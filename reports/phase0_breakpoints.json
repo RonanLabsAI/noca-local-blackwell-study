@@ -1,0 +1,36 @@
+{
+  "timestamp_utc": "2026-12-18T23:54:43Z",
+  "noca_repo_commit": "c0b61d3ed4c209803c2dbb524343b788b86af27a",
+  "finding_1_linux_managed_deploy": {
+    "documented_linux_managed_block": true,
+    "cli_version": "noca 0.0.1 (commit: 9f8e5467dd15b950cb00017c225e88d0e4275787, built: 2026-12-16T19:55:22Z)",
+    "workaround_verified": "standalone HTTPS controllers + self-signed TLS + bearer token in noca-target:ubuntu2404"
+  },
+  "finding_2_guardrails_image_400": {
+    "documented_image_http_400": true,
+    "implication": "NeMo Guardrails input checks cannot be enabled alongside vision/screenshot workflows in v0.0.1"
+  },
+  "finding_3_flat_schema_gemini_only": {
+    "flat_actions_only_gemini": true,
+    "implication": "FlatActionSchema is bypassed for all local open-weight models unless model name contains 'gemini'"
+  },
+  "finding_4_state_ttl_30s_livelock": {
+    "default_visual_state_ttl_ms": 30000,
+    "default_semantic_state_ttl_ms": 30000,
+    "observed_eager_livelock": "Nemotron-3.5-Super-VL eager (7.7 tok/s -> 35.4s/turn) hit HTTP 409 state expired twice on gui_01 despite valid coordinates"
+  },
+  "finding_5_flare_tool_choice_required_hang": {
+    "endpoint": "Spark 2 Qwen4-35B-A3B-NVFP4 (flare via LiteLLM :4000)",
+    "planner_2_tools_s": 9.46,
+    "executor_12_tools_required": "timeout >120s (24.4 KB discriminated union grammar explosion)",
+    "executor_12_tools_auto": "1.17s-3.55s, but model emits prose with 0 tool_calls"
+  },
+  "finding_6_audit_redactor_min_length": {
+    "observed": "Passing a 1-char API key ('x') caused NOCA audit redactor to corrupt JSON keys ('executor' -> 'e[redacted]ecutor')"
+  },
+  "nemotron_piecewise_speed": {
+    "elapsed_s": 1.98,
+    "completion_tokens": 128,
+    "tok_per_s": 64.6
+  }
+}

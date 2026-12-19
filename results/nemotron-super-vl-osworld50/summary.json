@@ -1,0 +1,78 @@
+{
+  "arm_name": "nemotron-super-vl-osworld50",
+  "suite": "osworld",
+  "subset": "all",
+  "default_model": "nemotron-3.5-super-vl",
+  "planner_model": "nemotron-3.5-super-vl",
+  "schema_compat": "tagged_unions",
+  "tx_gate": false,
+  "workers": 5,
+  "n_tasks": 50,
+  "passed": 31,
+  "pass_rate": 0.62,
+  "mean_score": 0.62,
+  "claimed_done": 24,
+  "false_done": 1,
+  "false_done_rate_of_claimed": 0.0417,
+  "timed_out": 20,
+  "total_requests": 621,
+  "schema_errors": 33,
+  "stale_state_errors": 139,
+  "wall_s": 1475.84,
+  "mean_task_s": 135.98,
+  "sec_per_request": 10.95,
+  "power": {
+    "primary": {
+      "host": "station-left",
+      "gpu_index": 0,
+      "n_samples": 1176,
+      "mean_watts": 298.92,
+      "max_watts": 307.2,
+      "wh": 122.49159
+    }
+  },
+  "total_wh": 122.49159,
+  "wh_per_passed_task": 3.95134,
+  "by_group": {
+    "os_admin": {
+      "n": 10,
+      "passed": 10,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 1.0
+    },
+    "browser_web": {
+      "n": 10,
+      "passed": 5,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.5
+    },
+    "office_docs": {
+      "n": 10,
+      "passed": 8,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.8
+    },
+    "gui_visual": {
+      "n": 10,
+      "passed": 3,
+      "false_done": 1,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.3
+    },
+    "multi_app": {
+      "n": 10,
+      "passed": 5,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.5
+    }
+  }
+}
