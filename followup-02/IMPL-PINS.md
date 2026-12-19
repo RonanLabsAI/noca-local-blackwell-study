@@ -1,0 +1,17 @@
+# Implementation pins (written 2026-12-19, before any GPU run)
+
+Branch base: `10405a5`. Prereg commit: `7440733bbc8edf563e8aca4de208fc904c217b25`.
+
+```
+02f42618ebbbe2ac709d8b9d0051039fb9e0e2ab86b7605169ebe80cd6aa4d92  scripts/leash_router.py
+2ead7d5dad8618e11a7a29c73e962bb452506f1cd29527f34ea0b1685644e5fa  followup-02/tests/test_router_followup02.py
+64e42ea2026c2b38a5eebc287a4a04e85d60929e86d596548d546c6c0231b55b  followup-02/tests/leash_router_parent_10405a5.py
+4650022127c472fab9defd055c3025a48c94cf2d58ac7166b5dd1a59c5a43005  followup-02/pixel_probe_12.py
+0702e1cad31992589d80b8edf360b5da74f6b79baabc92c0e97aff837bed030b  followup-02/validate_probe.py
+3b8491801009c17a30e79646542dd6d8b4584fdf6869da1f582091decbffe24a  followup-02/analyze.py
+edf89513e805d47a1df74025510feff5710b57d2bc66cf9729f7516c0e6dde2a  followup-02/drive.py
+6a2adf54a1a0340ec787ddc2dd08e34093c51ef40559bf609d448bdfdef6f829  followup-02/run_probe_inner.py
+bd4f02739fc3e12a1a3e6e5e8a4b24eb39e1e66eb91d0399309719cab49bb564  followup-02/receipts/G5-probe-validation.json
+13fee48341cf78f3431a74dcfd9f3d5f2f15ad237c59c97ba21291045feb8383  followup-02/receipts/G6-router-offline-tests.txt
+3ef3f495bc5f9301c81f6bdb534a55eead01d44d9813d79a6f7d685ce5069c34  followup-02/PREREG-AMENDMENTS.md
+```

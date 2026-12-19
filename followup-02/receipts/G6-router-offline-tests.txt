@@ -1,0 +1,6 @@
+test_window_keeps_newest_k_and_structure (__main__.T.test_window_keeps_newest_k_and_structure) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 8.632s
+
+OK

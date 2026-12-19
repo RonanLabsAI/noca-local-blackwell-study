@@ -1,0 +1,92 @@
+{
+ "validated_at": "2026-12-19 16:41:32 UTC",
+ "results": [
+  {
+   "id": "probe_01_dotgrid",
+   "oracle": true,
+   "wrong": false,
+   "null": false
+  },
+  {
+   "id": "probe_02_bars",
+   "oracle": true,
+   "wrong": false,
+   "null": false
+  },
+  {
+   "id": "probe_03_clock",
+   "oracle": true,
+   "wrong": false,
+   "null": false
+  },
+  {
+   "id": "probe_04_needle",
+   "oracle": true,
+   "wrong": false,
+   "null": false
+  },
+  {
+   "id": "probe_05_polygon",
+   "oracle": true,
+   "wrong": false,
+   "null": false
+  },
+  {
+   "id": "probe_06_glyph",
+   "oracle": true,
+   "wrong": false,
+   "null": false
+  },
+  {
+   "id": "probe_07_swatch",
+   "oracle": true,
+   "wrong": false,
+   "null": false
+  },
+  {
+   "id": "probe_08_leds",
+   "oracle": true,
+   "wrong": false,
+   "null": false
+  },
+  {
+   "id": "probe_09_pin",
+   "oracle": true,
+   "wrong": false,
+   "null": false
+  },
+  {
+   "id": "probe_10_label",
+   "oracle": true,
+   "wrong": false,
+   "null": false
+  },
+  {
+   "id": "probe_11_rows",
+   "oracle": true,
+   "wrong": false,
+   "null": false
+  },
+  {
+   "id": "probe_12_pie",
+   "oracle": true,
+   "wrong": false,
+   "null": false
+  }
+ ],
+ "item_sha256": {
+  "probe_01_dotgrid": "256c122b032030c7310008b9938686db6f5298e049fc3802576fe84650b0af58",
+  "probe_02_bars": "fabe86433912af8a82ce1c6e39c6902dcf7dd688c3a7dda513531e2bff3a885e",
+  "probe_03_clock": "f48e6b090dd879323b9f842ffdd7815d303d646a6ef4f744b8c555749f09b8c0",
+  "probe_04_needle": "6fba7d13e2eb83b23c831039c74a9dbd6a33880e9ec0b5ef69cfe3b810db1156",
+  "probe_05_polygon": "bb5a27be15c980a073f87812f1b915ea93860ee7072860aeec4d94d8208e495f",
+  "probe_06_glyph": "b80070c70b4cb379afeb5b5492a9b04d853a2229e9a4d625082901049593b928",
+  "probe_07_swatch": "09744ac77ee6da45debbd7e80c9847776d75a09774f926f64ce56dad5272d608",
+  "probe_08_leds": "33a189c12e1b3c1e1ad967711b4460239df43c0b13468190ed98377e4227af0b",
+  "probe_09_pin": "38786957da58b5ac2a8a6573b3b10900d2b6f69ef3f016c8896f26517e63ca0a",
+  "probe_10_label": "501df230a16b6391c7bd2d9c11309f51f660bfa059ef01512a6aecb2e99ef33f",
+  "probe_11_rows": "2084177295b81415c8963f5b804f4a7158b999b4f090616d9567981dad0f7e71",
+  "probe_12_pie": "892c2a4b842e111cea013188f4dcb6cacfdeae9a80e9c3856943b7b875d37b5f"
+ },
+ "pixel_probe_12_py_sha256": "4650022127c472fab9defd055c3025a48c94cf2d58ac7166b5dd1a59c5a43005"
+}

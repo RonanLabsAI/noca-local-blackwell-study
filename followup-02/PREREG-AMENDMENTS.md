@@ -1,0 +1,23 @@
+# Amendments to PREREG-FROZEN.md
+
+`PREREG-FROZEN.md` (commit `7440733bbc8edf563e8aca4de208fc904c217b25`, sha256 `91cf0c5ff11e72badaa43cf44fe921c16b69f4212782aea57478e6b2130fc7be`) is not edited. Amendments are appended here, dated, and every one is repeated in `RESULTS.md` under Deviations. All amendments below were written **before any GPU run and before any new result existed**.
+
+## A1 (2026-12-19, pre-GPU): H5 validity condition
+
+The blueprint's H5 has two outcomes (confirmed at gap >= 3 items, killed at B3 loses <= 1). It does not say what happens if the probe is simply too hard for the model even with full history, in which case no gap can appear and "killed" would be an artefact. Rule added: **H5 is interpretable only if A1 (full history) solves >= 8 of 12 probe items** (chance is 2/12). If A1 < 8/12 the H5 verdict is reported as **INCONCLUSIVE (probe not solvable with full history)**, not killed. A gap of exactly 2 items (neither confirmed nor killed by the blueprint wording) is reported as INDETERMINATE. Implemented in `analyze.py`.
+
+## A2 (2026-12-19, pre-GPU): Gemma serving image
+
+The parent launched Gemma-4-31B from image `8e173ec0c091`, which exists only on the Left Station host. Copying it would touch the Left host. Gemma is therefore served on the Right RTX from the image already on the Right host and used for GLM (`d835af2c76ac`, vLLM `0.1.dev26393+gf247de72b`). Same model weights (`nvidia__Gemma-4-31B-IT-NVFP4`), same served name, same context and parser flags. The A0 gate (G4) is the check that this did not move the baseline.
+
+## A3 (2026-12-19, pre-GPU): recovery of Arm 3B launch flags
+
+The blueprint cites `router_trace.jsonl` for Arm 3B. That file is not present in the retained run directory (`runs/leash-gemma4-to-glm53-osworld50/` holds `results.jsonl`, `summary.json` and per-task directories only), so the exact router flags of Arm 3B cannot be read from a log. They are taken from `summary.json` (`default_model = planner_model = leash-router`, 4 workers, 50 tasks), the per-task `agent.toml` (`max_output_tokens = 3072`, `context_window = 32768`, `request_timeout_seconds = 120`, `max_model_requests = 24`, `max_steps = 25`) and the router CLI defaults of the parent: **no `--escalate-vision`, no `--max-history-images`, no `--rescale-weak-coords-1000`** (CoordFix post-dates Arm 3B). A0 runs exactly that. The `summary.json` of Arm 3B shows 687 requests and 410 strong / 277 weak turns, which A0 is compared against descriptively.
+
+## A4 (2026-12-19, pre-GPU): fixed implementation pins
+
+The implementation that will produce every result is pinned by sha256 in `IMPL-PINS.md`, committed before the first GPU run. The pinned files are `scripts/leash_router.py` (additive flags and logging only; A0 mode is byte-identical to the parent router, test `test_off_mode_forwards_byte_identical_to_parent`), the offline tests, the probe, its validator, the analysis script and the driver. Any later change to a pinned file is itself an amendment.
+
+## A5 (2026-12-19, pre-GPU): lease shape
+
+One lease `noca02-right-20261219`, priority P2, exclusive, both Right devices together, TTL 1800 s with a 4-minute heartbeat renew, released through `fleet-claims release` with a cleanup receipt. The claim is attempted only when no other lease holds either Right UUID; nothing is preempted.
