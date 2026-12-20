@@ -33,7 +33,7 @@ Strong cached tokens show the mechanism: A1 1.87M, B3 1.08M, B2 0.90M, B1 0.57M,
 ## Hypotheses (blueprint section 4, frozen thresholds)
 - **H1 (A1 -> B3 strong prompt AND uncached each fall >= 25%): KILLED.** Prompt -12.1%, uncached **+11.9%**.
 - **H2 (B3 and D1 lose <= 2 passes and <= 1 gui_visual vs A1, no false-DONE rise): FAILS.** Accuracy held (B3 +1 pass, D1 +2), gui_visual held, but false-DONE rose to 2 (B3) and 1 (D1) from 0, which the frozen rule counts. With the A0/A0r spread and 1-2 count scale, the false-DONE rise is weak evidence, but the rule is the rule.
-- **H3 (C1 vs A0: uncached >= 25% cut, GB300 Wh <= +15%, Wh/pass <= 7.76): FAILS.** Uncached -1.7% (a 1.7% cut), GB300 ratio 0.93, Wh/pass 6.25. C1 also lost 5 gui_visual-class tasks vs A1 and had 2 false-DONE. Hysteresis alone saved essentially nothing.
+- **H3 (C1 vs A0: uncached >= 25% cut, GB300 Wh <= +15%, Wh/pass <= 7.76): FAILS.** Uncached -1.7% (a 1.7% cut), GB300 ratio 0.93, Wh/pass 6.25. C1 had gui_visual 5/10 vs 9 for A1 (K1 line) and 2 false-DONE. Hysteresis alone saved essentially nothing.
 - **H4 (C2/D2 beat the better of B3/C1 by a further >= 10% relative without breaking the floor): FAILS.** C2 +9.5% further, D2 -4.2%; both break the false-DONE floor.
 - **H5 (pixel probe, 12 synthetic items): CONFIRMED.** A1 **9/12**, B3 **4/12**, caption-only 2/12 (chance about 2). A1 beats B3 by 5 (>= 3 needed; A1 >= 8 so not INCONCLUSIVE under A1). Old screenshots do carry pixel information on probe items whose reference is gone from the live screen, so K=1 should be scoped to re-observable content.
 - **H6 (D1 sits between A1 and B3, saves >= 10%): KILLED.** Prompt lies between A1 and B3, but the saving vs A1 is 5.2% (< 10%).
