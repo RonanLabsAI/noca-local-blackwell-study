@@ -15,12 +15,12 @@ index a3c7c73..97109d3 100644
  
  
 +def _rescale_norm_1000(actions: list[Action]) -> list[Action]:
-+    """Map [0..1000] points to pixels when NOCA_AGENT_MODEL__COORD_NORM_1000=WxH.
++    """Map [0..1000] points to pixels when RONANLABS_NOCA_COORD_NORM_1000=WxH.
 +
 +    Gemma-4 and similar VLMs emit normalized coordinates while labeling the
 +    space capture_px. Unset, this is a no-op. See NVIDIA/NOCA#67.
 +    """
-+    spec = os.environ.get("NOCA_AGENT_MODEL__COORD_NORM_1000", "").strip().lower()
++    spec = os.environ.get("RONANLABS_NOCA_COORD_NORM_1000", "").strip().lower()
 +    if "x" not in spec:
 +        return actions
 +    try:

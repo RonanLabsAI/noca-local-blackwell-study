@@ -17,9 +17,9 @@ index 9b0f48a..d0f2aa0 100644
 +    so it never sees the action types and sends strings instead of objects.
 +
 +    Local OpenAI-compatible servers can opt in without renaming the model:
-+    NOCA_AGENT_MODEL__FLAT_ACTIONS=true.
++    RONANLABS_NOCA_FLAT_ACTIONS=true.
 +    """
-+    flag = os.environ.get("NOCA_AGENT_MODEL__FLAT_ACTIONS", "").strip().lower()
++    flag = os.environ.get("RONANLABS_NOCA_FLAT_ACTIONS", "").strip().lower()
 +    if flag in {"1", "true", "yes", "on"}:
 +        return True
      return "gemini" in model_name.lower()
