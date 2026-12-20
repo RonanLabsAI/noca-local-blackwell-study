@@ -1,0 +1,67 @@
+diff --git a/agent/src/noca_agent/interaction.py b/agent/src/noca_agent/interaction.py
+index a3c7c73..97109d3 100644
+--- a/agent/src/noca_agent/interaction.py
++++ b/agent/src/noca_agent/interaction.py
+@@ -7,6 +7,7 @@ from __future__ import annotations
+ 
+ import base64
+ import hashlib
++import os
+ from typing import Annotated, Literal
+ from urllib.parse import quote
+ 
+@@ -18,6 +19,46 @@ from .clients import ServiceError, required
+ from .interaction_models import Action
+ 
+ 
++def _rescale_norm_1000(actions: list[Action]) -> list[Action]:
++    """Map [0..1000] points to pixels when RONANLABS_NOCA_COORD_NORM_1000=WxH.
++
++    Gemma-4 and similar VLMs emit normalized coordinates while labeling the
++    space capture_px. Unset, this is a no-op. See NVIDIA/NOCA#67.
++    """
++    spec = os.environ.get("RONANLABS_NOCA_COORD_NORM_1000", "").strip().lower()
++    if "x" not in spec:
++        return actions
++    try:
++        width, height = (int(part) for part in spec.split("x", 1))
++    except ValueError:
++        return actions
++    if width <= 0 or height <= 0:
++        return actions
++
++    def walk(node):
++        if isinstance(node, dict):
++            if "x" in node and "y" in node:
++                try:
++                    x, y = float(node["x"]), float(node["y"])
++                except (TypeError, ValueError):
++                    x = y = None
++                if x is not None and 0.0 <= x <= 1000.0 and 0.0 <= y <= 1000.0:
++                    node["x"] = int(round(x * width / 1000.0))
++                    node["y"] = int(round(y * height / 1000.0))
++            for child in node.values():
++                walk(child)
++        elif isinstance(node, list):
++            for child in node:
++                walk(child)
++
++    scaled = []
++    for action in actions:
++        data = action.model_dump(by_alias=True)
++        walk(data)
++        scaled.append(type(action).model_validate(data))
++    return scaled
++
++
+ class ComputerInteraction:
+     def __init__(self, clients):
+         self.clients = clients
+@@ -131,6 +172,7 @@ class ComputerInteraction:
+         Never blindly repeat an uncertain action. An explicit idempotency_key must
+         be reused only with the identical request, never for a different action.
+         """
++        actions = _rescale_norm_1000(actions)
+         required(state_id=state_id, actions=actions)
+         data = {"state_id": state_id, "actions": [a.model_dump(by_alias=True) for a in actions],
+                 "deadline_ms": deadline_ms}

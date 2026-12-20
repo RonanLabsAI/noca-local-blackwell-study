@@ -7,6 +7,10 @@
 - **Zero real PHI** — all clinical and aviation safety tasks are strictly synthetic
 - **Upstream reproducible issues filed on `NVIDIA/NOCA`:** [`#65`](https://github.com/NVIDIA/NOCA/issues/65) (audit short-key redactor), [`#66`](https://github.com/NVIDIA/NOCA/issues/66) (opt-in `FlatActionSchema`), [`#67`](https://github.com/NVIDIA/NOCA/issues/67) (`[0..1000]` normalized coordinate-frame adapter)
 
+## Workarounds until upstream fixes
+
+NVIDIA acknowledged [#67](https://github.com/NVIDIA/NOCA/issues/67) (normalized `[0..1000]` coordinates read as pixels). [#65](https://github.com/NVIDIA/NOCA/issues/65) and [#66](https://github.com/NVIDIA/NOCA/issues/66) are still open. NVIDIA/NOCA does not take outside pull requests, so unofficial patches against commit `c0b61d3` live in [workarounds/](workarounds/README.md). Each one says what it changes, how to apply it, and how to tell when upstream has shipped the real fix. Drop the patch once that happens. Read the limitations first. The #65 patch skips substring redaction for every short secret. The #67 flag rescales every in-range x/y pair across the process, including genuine pixel coordinates.
+
 ![Overnight arXiv upgrade: 0% to 98% coordinate-frame bug, zero-asterisk Modality-LEASH, official OSWorld-30, and tx_gate v2](figures/fig5-noca-coordfix-arxiv-upgrade.png)
 
 ![Four-panel summary of NVIDIA NOCA v0.0.1 local Blackwell study](figures/noca-local-blackwell-hero.png)
