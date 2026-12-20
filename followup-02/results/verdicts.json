@@ -1,6 +1,14 @@
 {
  "cells_run": [
-  "A0"
+  "A0",
+  "A1",
+  "B1",
+  "B2",
+  "B3",
+  "C1",
+  "C2",
+  "D1",
+  "D2"
  ],
  "gate_G4": {
   "passes_in_34_40": false,
@@ -8,10 +16,239 @@
   "gb300_wh_within_15pct_of_204.6": true,
   "PASS": false
  },
- "arms": {},
+ "arms": {
+  "B1": {
+   "control": "A1",
+   "dead": true,
+   "kill_lines": [
+    "K1 accuracy: false-DONE up >=1 vs A1"
+   ],
+   "uncached_reduction": 0.10340670458506562,
+   "prompt_reduction": 0.36433831645187054,
+   "paired_flips": {
+    "lost": [
+     "hyb_06_two_sources_json",
+     "off_05_writer_pdf_export"
+    ],
+    "gained": [
+     "gui_05_color_grid_click",
+     "hyb_09_office_to_web",
+     "off_06_calc_average",
+     "web_03_multi_page_lookup"
+    ]
+   },
+   "dominated_reference_only": true
+  },
+  "B2": {
+   "control": "A1",
+   "dead": false,
+   "kill_lines": [],
+   "uncached_reduction": -0.021289565638789032,
+   "prompt_reduction": 0.21767139082346987,
+   "paired_flips": {
+    "lost": [
+     "off_01_calc_sum_formula"
+    ],
+    "gained": [
+     "hyb_09_office_to_web",
+     "off_06_calc_average"
+    ]
+   },
+   "dominated_reference_only": true
+  },
+  "B3": {
+   "control": "A1",
+   "dead": true,
+   "kill_lines": [
+    "K1 accuracy: false-DONE up >=1 vs A1",
+    "K2 tax: strong uncached reduction -0.1191 < 25%"
+   ],
+   "uncached_reduction": -0.11907865092117897,
+   "prompt_reduction": 0.1205282914115341,
+   "paired_flips": {
+    "lost": [
+     "off_01_calc_sum_formula",
+     "web_04_dynamic_cart"
+    ],
+    "gained": [
+     "gui_05_color_grid_click",
+     "hyb_09_office_to_web",
+     "off_06_calc_average"
+    ]
+   },
+   "dominated_reference_only": false
+  },
+  "C1": {
+   "control": "A0",
+   "dead": true,
+   "kill_lines": [
+    "K1 accuracy: false-DONE up >=1 vs A0",
+    "K1 accuracy: gui_visual down >=2 vs A1",
+    "K2 tax: strong uncached reduction 0.0171 < 25%"
+   ],
+   "uncached_reduction": 0.017083019929984178,
+   "prompt_reduction": 0.07898648433663868,
+   "paired_flips": {
+    "lost": [
+     "gui_01_click_green_button",
+     "hyb_06_two_sources_json",
+     "hyb_09_office_to_web",
+     "web_03_multi_page_lookup",
+     "web_10_search_and_export"
+    ],
+    "gained": [
+     "gui_07_tabbed_notebook",
+     "gui_08_slider_and_apply",
+     "web_04_dynamic_cart",
+     "web_06_pagination_search"
+    ]
+   },
+   "dominated_reference_only": false
+  },
+  "C2": {
+   "control": "A1",
+   "dead": true,
+   "kill_lines": [
+    "K1 accuracy: false-DONE up >=1 vs A1",
+    "K2 tax: strong uncached reduction 0.0811 < 25%"
+   ],
+   "uncached_reduction": 0.0810871358005798,
+   "prompt_reduction": 0.3356520672252029,
+   "paired_flips": {
+    "lost": [
+     "hyb_06_two_sources_json",
+     "web_04_dynamic_cart",
+     "web_05_js_modal_confirm"
+    ],
+    "gained": [
+     "gui_05_color_grid_click",
+     "hyb_09_office_to_web",
+     "off_06_calc_average"
+    ]
+   },
+   "dominated_reference_only": false
+  },
+  "D1": {
+   "control": "A1",
+   "dead": true,
+   "kill_lines": [
+    "K1 accuracy: false-DONE up >=1 vs A1",
+    "K2 tax: strong uncached reduction -0.0932 < 25%"
+   ],
+   "uncached_reduction": -0.09316236046284243,
+   "prompt_reduction": 0.05168631459871509,
+   "paired_flips": {
+    "lost": [
+     "off_01_calc_sum_formula"
+    ],
+    "gained": [
+     "hyb_09_office_to_web",
+     "off_06_calc_average",
+     "web_03_multi_page_lookup"
+    ]
+   },
+   "dominated_reference_only": false
+  },
+  "D2": {
+   "control": "A1",
+   "dead": true,
+   "kill_lines": [
+    "K1 accuracy: false-DONE up >=1 vs A1",
+    "K2 tax: strong uncached reduction -0.058 < 25%"
+   ],
+   "uncached_reduction": -0.05799772149531113,
+   "prompt_reduction": 0.13628011259150907,
+   "paired_flips": {
+    "lost": [
+     "hyb_06_two_sources_json",
+     "off_01_calc_sum_formula"
+    ],
+    "gained": [
+     "gui_05_color_grid_click",
+     "hyb_09_office_to_web",
+     "off_06_calc_average",
+     "web_03_multi_page_lookup"
+    ]
+   },
+   "dominated_reference_only": false
+  }
+ },
  "H": {
-  "H2_B3": null,
-  "H2_D1": null
+  "H1": {
+   "prompt_reduction": 0.1205282914115341,
+   "uncached_reduction": -0.11907865092117897,
+   "holds": false
+  },
+  "H2_B3": {
+   "passes_lost_vs_A1": -1,
+   "gui_visual_lost_vs_A1": -1,
+   "false_done_delta": 2,
+   "flips": {
+    "lost": [
+     "off_01_calc_sum_formula",
+     "web_04_dynamic_cart"
+    ],
+    "gained": [
+     "gui_05_color_grid_click",
+     "hyb_09_office_to_web",
+     "off_06_calc_average"
+    ]
+   },
+   "holds": false
+  },
+  "H2_D1": {
+   "passes_lost_vs_A1": -2,
+   "gui_visual_lost_vs_A1": 0,
+   "false_done_delta": 1,
+   "flips": {
+    "lost": [
+     "off_01_calc_sum_formula"
+    ],
+    "gained": [
+     "hyb_09_office_to_web",
+     "off_06_calc_average",
+     "web_03_multi_page_lookup"
+    ]
+   },
+   "holds": false
+  },
+  "H3": {
+   "uncached_reduction": 0.017083019929984178,
+   "gb300_wh_ratio": 0.9277390716026234,
+   "wh_per_pass": 6.246,
+   "holds": false
+  },
+  "H4": [
+   {
+    "stack": "C2",
+    "best_single": "C1",
+    "further_relative_reduction": 0.09507822157735857,
+    "floor_ok": false,
+    "wh_ok": true,
+    "holds": false
+   },
+   {
+    "stack": "D2",
+    "best_single": "C1",
+    "further_relative_reduction": -0.0418889722876552,
+    "floor_ok": false,
+    "wh_ok": true,
+    "holds": false
+   }
+  ],
+  "H6": {
+   "D1_prompt_between_A1_and_B3": true,
+   "D1_saving_vs_A1": 0.05168631459871509,
+   "D1_passes_lost_vs_B3": -1,
+   "killed": true
+  },
+  "H5": {
+   "A1": 9,
+   "B3": 4,
+   "caption": 2,
+   "verdict": "CONFIRMED (A1 beats K=1 by >=3): scope K=1 to re-observable categories",
+   "chance_expected": 2
+  }
  },
  "ship": {
   "alive_candidates": [],
@@ -19,6 +256,17 @@
   "note": "no living candidate (or no A0): negative result is a completed experiment"
  },
  "control_protocol_flags": {
-  "A0": []
+  "A0": [],
+  "A1": []
+ },
+ "A0r": {
+  "A0": 41,
+  "A0r": 40,
+  "abs_diff": 1,
+  "noise_limited": false,
+  "A0_strong_uncached": 2430308,
+  "A0r_strong_uncached": 2251833,
+  "A0_wh": 274.542,
+  "A0r_wh": 250.907
  }
 }

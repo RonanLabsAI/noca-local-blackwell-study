@@ -65,3 +65,52 @@
   "session": "NOCA follow-up 02 single-Station KV/vision compaction (RTX PRO 6000 (GPU 0))",
   "priority": "P2",
    
+[2026-12-19 17:00:50 PT] waiting (no preempt); conflicting leases: ['noca03-right-rtx-20261219T1639']
+[2026-12-19 17:27:07 PT] claim rtx FAILED rc=1:  error: resource GPU-2fd00932-6173-73f2-9bf0-33854c69b3ac is quarantined
+
+[2026-12-19 17:27:07 PT] CLAIMED noca02-right-gb300-20261219 gen=1073 acquired_at=2026-12-20T01:27:07.465600+00:00 expires_at=2026-12-20T01:57:07.465600+00:00
+[2026-12-19 17:27:07 PT] heartbeat gb pid 264027
+[2026-12-19 17:27:18 PT] CLAIMED noca02-right-rtx-20261219 gen=1074 acquired_at=2026-12-20T01:27:18.503802+00:00 expires_at=2026-12-20T01:57:18.503802+00:00
+[2026-12-19 17:27:18 PT] heartbeat rtx pid 265730
+[2026-12-19 17:27:33 PT] gemma: docker run rc=0 62c45d1943ac135a21e4bc6afe6872bfc8b4a2da2000b2cd25c5971a23e41b30 
+[2026-12-19 17:27:33 PT] glm: docker run rc=0 6798597d3c4dd7645af23ee851366e40c3cbe6ca861e269d19f54d44d8627ad6 
+[2026-12-19 17:36:03 PT] servers ready={'gemma': True, 'glm': True} after 509s
+[2026-12-19 17:36:12 PT] gates: {"glm": {"first_cached": 0, "second_cached": 8576, "prompt_tokens": 14266, "details_present": true}, "gemma": {"first_cached": 0, "second_cached": 14976, "prompt_tokens": 15017, "details_present": true}, "G1_prefix_caching_on": true, "G2_cached_tokens_present": true, "G3_reset_makes_cold": {"glm": {"warm_cached": 8576, "reset_status": 200, "after_reset_cached": 0, "prompt_tokens": 14263}, "gemma": {"warm_cached": 14976, "reset_status": 200, "after_reset_cached": 0, "prompt_tokens": 15013}, "cold": true}, "PASS": true}
+[2026-12-19 17:36:17 PT] CELL A1 start: --escalate-vision
+[2026-12-19 17:53:13 PT] CELL A1 done rc=0 wall=1015.9s
+[2026-12-19 17:53:18 PT] CELL B3 start: --escalate-vision --history-policy window --history-k 1
+[2026-12-19 18:10:34 PT] CELL B3 done rc=0 wall=1035.9s
+[2026-12-19 18:10:38 PT] CELL C1 start: --sticky-m 2
+[2026-12-19 18:27:34 PT] CELL C1 done rc=0 wall=1015.5s
+[2026-12-19 18:27:42 PT] CELL C2 start: --escalate-vision --history-policy window --history-k 1 --sticky-m 2
+[2026-12-19 18:43:42 PT] CELL C2 done rc=0 wall=960.8s
+[2026-12-19 18:43:47 PT] CELL D1 start: --escalate-vision --history-policy downscale --history-k 1 --downscale-edge 768
+[2026-12-19 19:02:37 PT] CELL D1 done rc=0 wall=1130.1s
+[2026-12-19 19:02:42 PT] CELL D2 start: --escalate-vision --history-policy downscale --history-k 1 --downscale-edge 768 --sticky-m 2
+[2026-12-19 19:20:00 PT] CELL D2 done rc=0 wall=1038.1s
+[2026-12-19 19:20:05 PT] CELL B2 start: --escalate-vision --history-policy window --history-k 2
+[2026-12-19 19:37:08 PT] CELL B2 done rc=0 wall=1022.7s
+[2026-12-19 19:37:13 PT] CELL B1 start: --escalate-vision --history-policy window --history-k 3
+[2026-12-19 19:51:53 PT] CELL B1 done rc=0 wall=880.3s
+[2026-12-19 19:51:58 PT] PROBE A1 start
+[2026-12-19 20:01:15 PT] PROBE A1 done rc=0
+[2026-12-19 20:01:20 PT] PROBE B3 start
+[2026-12-19 20:10:16 PT] PROBE B3 done rc=0
+[2026-12-19 20:10:21 PT] PROBE caption start
+[2026-12-19 20:19:38 PT] PROBE caption done rc=0
+[2026-12-19 20:19:43 PT] CELL A0r start: (parent router, no flags)
+[2026-12-19 20:36:41 PT] CELL A0r done rc=0 wall=1018.7s
+[2026-12-19 20:36:42 PT] down ['noca02-gemma']: leftover: none
+[2026-12-19 20:36:51 PT] GPU idle check RTX=['47', '97887', '0'] GB300=['236644', '256703', '0']
+[2026-12-19 20:36:51 PT] RELEASE rtx noca02-right-rtx-20261219 rc=0 released_at=2026-12-19 20:36:51 PT {
+  "lease_id": "noca02-right-rtx-20261219",
+  "session": "NOCA follow-up 02 single-Station KV/vision compaction (RTX PRO 6000 (GPU 0))",
+  "priority": "P2",
+   
+[2026-12-19 20:36:52 PT] down ['noca02-glm']: leftover: none
+[2026-12-19 20:37:01 PT] GPU idle check RTX=['47', '97887', '0'] GB300=['22', '256703', '0']
+[2026-12-19 20:37:01 PT] RELEASE gb noca02-right-gb300-20261219 rc=0 released_at=2026-12-19 20:37:01 PT {
+  "lease_id": "noca02-right-gb300-20261219",
+  "session": "NOCA follow-up 02 single-Station KV/vision compaction (GB300 (GPU 1))",
+  "priority": "P2",
+  "mode 

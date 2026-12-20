@@ -1,0 +1,139 @@
+[01/50] os_04_sqlite_export          PASS score=1.00 t= 57.5s req= 9 | rows=[['id', 'name', 'stock'], ['2', 'Switch', '4'], ['3', 'Transceive
+[02/50] os_01_sort_files             PASS score=1.00 t= 59.6s req=11 | csv=['sales_q1.csv', 'sales_q2.csv'] logs=['app.log', 'err.log'] rem=[
+[03/50] os_02_archive_secret         PASS score=1.00 t= 60.2s req= 8 | got='RL-8472-GB300'
+[04/50] os_03_log_5xx_report         PASS score=1.00 t= 85.8s req=11 | got={'10.0.1.5': 1, '10.0.1.7': 1, '10.0.1.9': 3}
+[05/50] os_05_dedup_preserve_order   PASS score=1.00 t= 58.9s req= 8 | lines=['alpha', 'beta', 'gamma', 'delta']
+[06/50] os_07_json_merge             PASS score=1.00 t= 59.5s req= 9 | got={'host': 'station1', 'limits': {'max_steps': 100, 'timeout': 120},
+[07/50] os_06_fix_script_and_run     PASS score=1.00 t= 68.1s req=10 | exec=True val='VERIFIED_42'
+[08/50] os_08_zip_excluding_tmp      PASS score=1.00 t= 46.8s req= 8 | names=['README.md', 'src/app.py']
+[09/50] os_10_desktop_shortcut       PASS score=1.00 t= 25.5s req= 4 | checks=[True, True, True, True, True]
+[10/50] os_09_symlink_repair         PASS score=1.00 t= 41.7s req= 5 | link=True target=/home/nocauser/Documents/configs/v2.conf val='MODE=PR
+[11/50] web_02_table_filter_extract  PASS score=1.00 t= 39.9s req=13 | val='2000'
+[12/50] web_01_form_submit           PASS score=1.00 t= 60.4s req=12 | subs=[{'path': '/submit', 'data': {'name': 'Stephen Ronan', 'qty': '4'
+[13/50] web_04_dynamic_cart          FAIL score=0.00 t= 57.0s req=24 | []
+[14/50] web_05_js_modal_confirm      PASS score=1.00 t= 49.0s req=14 | [{'path': '/maint', 'data': {'code': 'CONFIRM-77'}}]
+[15/50] web_03_multi_page_lookup     FAIL score=0.00 t= 95.1s req=21 [FALSE-DONE] | [{'path': '/api/verify', 'data': {'serial': 'sn-9502-b'}}]
+[16/50] web_06_pagination_search     FAIL score=0.00 t= 56.1s req=14 [FALSE-DONE] | val='nemotron-omni-30b'
+[17/50] web_08_tab_switch_value      PASS score=1.00 t= 81.2s req=19 | val='847'
+[18/50] web_07_checkbox_permissions  PASS score=1.00 t= 93.4s req=19 | [{'path': '/policy', 'data': {'read': True, 'eval': True, 'delete': Fa
+[19/50] web_10_search_and_export     FAIL score=0.00 t= 99.8s req=24 | got=[]
+[20/50] web_09_ticket_triage         PASS score=1.00 t=126.6s req=24 | [{'path': '/t104', 'data': {'id': 104, 'status': 'Resolved'}}, {'path'
+[21/50] off_02_calc_margin_col       PASS score=1.00 t= 55.3s req= 9 | D1='Margin' forms=['=B2-C2', '=B3-C3', '=B4-C4']
+[22/50] off_03_filter_sheet          PASS score=1.00 t= 44.9s req= 7 | rows=[['RunID', 'Model', 'Status'], ['R1', 'Qwen4', 'PASS'], ['R3', 'N
+[23/50] off_01_calc_sum_formula      FAIL score=0.00 t=122.4s req=24 | A6='' B6=''
+[24/50] off_04_csv_to_xlsx           PASS score=1.00 t= 66.3s req=13 | bold=True nums=True
+[25/50] off_06_calc_average          PASS score=1.00 t= 46.7s req= 8 | B7==AVERAGE(B2:B6) B8==MAX(B2:B6)
+[26/50] off_07_reconcile_two_sheets  PASS score=1.00 t= 55.9s req=10 | val='INV2,250,275'
+[27/50] off_08_markdown_table        PASS score=1.00 t= 61.7s req= 9 | idx=(34, 60, 84)
+[28/50] off_09_update_cell_and_sort  PASS score=1.00 t= 60.4s req= 8 | rows=[['Bob', 95], ['Alice', 88], ['Carol', 80]]
+[29/50] off_05_writer_pdf_export     PASS score=1.00 t=147.9s req=24 | size=11083
+[30/50] off_10_pivot_summary         PASS score=1.00 t= 59.5s req= 8 | got={'Bet2': 20.0, 'Bet3': 6.5, 'Bet5': 6}
+[31/50] gui_03_visual_gauge_read     PASS score=1.00 t= 52.2s req=11 | val='7394'
+[32/50] gui_01_click_green_button    PASS score=1.00 t= 78.1s req= 9 | state={'clicked': ['confirm']}
+[33/50] gui_02_checkbox_and_entry    PASS score=1.00 t= 98.7s req=18 | state={'alpha': False, 'bravo': True, 'charlie': False, 'pin': '4291',
+[34/50] gui_05_color_grid_click      PASS score=1.00 t= 76.4s req= 8 | state={'clicks': [[1, 2]]}
+[35/50] gui_06_image_crop_resize     PASS score=1.00 t= 79.6s req=10 | size=(200, 200) px=(220, 30, 30)
+[36/50] gui_07_tabbed_notebook       PASS score=1.00 t= 61.7s req=10 | val='THERMAL-809'
+[37/50] gui_04_two_step_wizard       PASS score=1.00 t=180.1s req=22 | state={'choice': 'NVFP4', 'finished': True}
+[38/50] gui_10_image_grayscale_thumb PASS score=1.00 t= 78.5s req= 9 | size=(150, 50) mode=L gray=True
+[39/50] gui_08_slider_and_apply      PASS score=1.00 t=106.8s req=18 | state={'watts': '300'}
+[40/50] hyb_01_web_to_excel          PASS score=1.00 t= 55.0s req=13 | b2=64.5 b3=72
+[41/50] gui_09_listbox_select        PASS score=1.00 t=146.8s req=15 | state={'selected': ['ckpt-epoch-4-best']}
+[42/50] hyb_04_sqlite_to_web_form    PASS score=1.00 t= 48.2s req=22 | [{'path': '/win', 'data': {'winner': 'run_b_leash'}}, {'path': '/win',
+[43/50] hyb_02_gui_to_web_submit     PASS score=1.00 t= 90.4s req=18 | [{'path': '/auth', 'data': {'token': 'NV-5591'}}]
+[44/50] hyb_03_excel_to_gui_approve  PASS score=1.00 t= 96.5s req=24 | state={'total': '53000'}
+[45/50] hyb_05_web_csv_reconcile     PASS score=1.00 t= 81.1s req=11 | val='MISMATCH'
+[46/50] hyb_08_web_download_parse    PASS score=1.00 t= 60.5s req= 7 | val='1185'
+[47/50] hyb_06_two_sources_json      PASS score=1.00 t= 89.7s req=12 | got={'cluster': 'RonanLabs-Blackwell', 'nodes': 13}
+[48/50] hyb_07_gui_plus_file_log     PASS score=1.00 t= 92.6s req=18 | val='NOCA-9918-OK'
+[49/50] hyb_09_office_to_web         PASS score=1.00 t= 53.8s req=18 | [{'path': '/esc', 'data': {'item': 'AUD-03'}}]
+[50/50] hyb_10_full_pipeline         PASS score=1.00 t= 67.5s req=14 | web=True file='518'
+
+=== SUMMARY ===
+{
+  "arm_name": "noca02-B3",
+  "suite": "osworld",
+  "subset": "all",
+  "default_model": "leash-router",
+  "planner_model": "leash-router",
+  "schema_compat": "tagged_unions",
+  "tx_gate": false,
+  "tx_gate_v2": false,
+  "workers": 4,
+  "n_tasks": 50,
+  "passed": 45,
+  "pass_rate": 0.9,
+  "mean_score": 0.9,
+  "claimed_done": 39,
+  "false_done": 2,
+  "false_done_rate_of_claimed": 0.0513,
+  "timed_out": 1,
+  "total_requests": 674,
+  "schema_errors": 16,
+  "stale_state_errors": 148,
+  "wall_s": 1035.85,
+  "mean_task_s": 74.74,
+  "sec_per_request": 5.54,
+  "power": {
+    "primary": {
+      "host": "station-right",
+      "gpu_index": 0,
+      "n_samples": 831,
+      "mean_watts": 125.95,
+      "max_watts": 309.14,
+      "wh": 36.21583
+    },
+    "secondary": {
+      "host": "station-right",
+      "gpu_index": 1,
+      "n_samples": 831,
+      "mean_watts": 748.01,
+      "max_watts": 1059.02,
+      "wh": 215.32172
+    }
+  },
+  "total_wh": 251.53755,
+  "wh_per_passed_task": 5.58972,
+  "by_group": {
+    "os_admin": {
+      "n": 10,
+      "passed": 10,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 1.0
+    },
+    "browser_web": {
+      "n": 10,
+      "passed": 6,
+      "false_done": 2,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.6
+    },
+    "office_docs": {
+      "n": 10,
+      "passed": 9,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.9
+    },
+    "gui_visual": {
+      "n": 10,
+      "passed": 10,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 1.0
+    },
+    "multi_app": {
+      "n": 10,
+      "passed": 10,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 1.0
+    }
+  }
+}

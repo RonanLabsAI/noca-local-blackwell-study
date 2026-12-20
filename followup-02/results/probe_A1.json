@@ -1,0 +1,16 @@
+{
+ "cell": "A1",
+ "n": 12,
+ "passed": 9,
+ "ids_passed": [
+  "probe_01_dotgrid",
+  "probe_04_needle",
+  "probe_02_bars",
+  "probe_05_polygon",
+  "probe_07_swatch",
+  "probe_06_glyph",
+  "probe_10_label",
+  "probe_11_rows",
+  "probe_12_pie"
+ ]
+}

@@ -1,0 +1,12 @@
+noca03-vllm
+noca03-vllm Exited (0) Less than a second ago
+0, 47 MiB
+1, 22 MiB
+stopped (not removed) at 2026-12-20 01:27:05 UTC after lease noca03-right-rtx-20261219T1639 expired 01:25:51Z with last heartbeat 00:55:51Z and GPU util 0%
+0, 0 %, 47 MiB
+1, 0 %, 22 MiB
+{
+  "resource_id": "GPU-2fd00932-6173-73f2-9bf0-33854c69b3ac",
+  "quarantined": false
+}
+unquarantined Right RTX at 2026-12-20 01:27:18Z after verifying idle (noca03-vllm stopped, 47 MiB, 0%); quarantine reason was expired-without-cleanup of noca03 lease

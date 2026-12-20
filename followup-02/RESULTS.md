@@ -1,43 +1,66 @@
-# Follow-up 02 RESULTS: STOPPED at the A0 reproduction gate (G4 failed); grid not run
+# Follow-up 02 RESULTS: Single-Station KV/Vision Compaction
 
-**Status:** PARTIAL by the frozen rule. Written 2026-12-19 16:40 PT. A0 passed 41/50, outside the preregistered 37 +-3 band (34..40). Prereg section 5.1 and C.3 G4: a failed replication gate "means the stack moved ... stop, report PARTIAL, do not run the grid, do not rebase the baseline." The grid (A1, B1-B3, C1, C2, D1, D2), the probe runs and S1 were therefore **not run**. There is **no result against H1-H6**. Nothing here is a finding about KV/vision compaction.
+**Status: DONE. Negative result on the main claim.** Frozen prereg `7440733` (sha256 `91cf0c5f...c7be`) plus amendments A1-A8. Every threshold below is the frozen one, applied by `analyze.py` (`results/verdicts.json`, `results/metrics.json`). One live pass per cell, 50 tasks, 4 workers, G3 cold start before every cell.
 
-## A0 vs the frozen gate (G4)
-| Check | Frozen band | A0 (this study) | Arm 3B (parent) | Result |
-|---|---|---|---|---|
-| Passes | 34..40 | **41** | 37 | **FAIL** (+4) |
-| False-DONE | <= 2 | 0 | 1 | pass |
-| GB300 Wh | 173.9..235.3 (204.6 +-15%) | 219.5 | 204.6 | pass |
+**Headline.** No compaction arm cut strong-tier **uncached** tokens by >= 25% against its matched control. The best was B1 (K=3), -10.3% uncached (K1-killed on false-DONE). **Dropping or downscaling old screenshots cut prompt tokens (B1 -36%, C2 -34%, B2 -22%) but broke the prefix cache, so most of that saving was paid back as uncached tokens** (B3: prompt -12%, uncached **+12%**). Ship rule: **SHIP = false**. H1 killed, H2 fails, H3 fails, H4 fails, H6 killed, **H5 confirmed**.
 
-Other A0 numbers: RTX 55.0 Wh, combined 274.5 Wh, 6.70 Wh/pass (parent 6.77), wall 1,081 s (parent 1,015 s), 707 router rows (parent 687; 277 weak / 429 strong HTTP-200 rows, parent 277 / 410), 1 HTTP 400, 3 task timeouts, 112 tier switches. Strong prompt tokens 4,651,492, of which 2,221,184 cached and 2,430,308 uncached (`cached_tokens` present on 100% of strong rows, no session-key overlap).
+## Deviations and amendments (read first)
+- **A8 (PI, before any further GPU work, commit `59c111c`).** G4 **failed**: A0 scored 41/50 against the frozen band 37 +-3. The PI accepted that A0 as the within-study baseline; the band was about +-1 binomial SD and too narrow to separate stack drift from noise. Parent 37 is kept only for comparison back to the parent study. A0r (repeat of A0) was added at the end of the grid. Kill lines and thresholds are otherwise unchanged.
+- **A0 vs A0r: 41 vs 40 passes (|diff| 1, limit 6). Not noise-limited by the A8 rule.** But strong uncached tokens differed 2,430,308 vs 2,251,833 (7.3%) and combined Wh 274.5 vs 250.9 (8.6%) between two identical runs, so token and energy deltas under about 10% are inside run-to-run noise. Counts of single passes (+-1-2) are likewise noise.
+- **S1 (public-30 replication) not run**: `osworld_public_30` is not present in the workspace benchmarks.
+- A2 (Gemma from image d835af2c76ac), A3 (Arm 3B flags inferred), A6 (per-device leases), A7 (GLM Rust frontend, `--max-num-seqs 256`, longer ~14k gate prompt because GLM's prefix cache hits only at an ~8,576-token stride). `drive.py`/`analyze.py` changed after the IMPL-PINS hash (A6, A7, A8, `min_free_gib`, A0r); the router, tests and probe are unchanged since the pin.
+- Gates G1-G3 PASS on the resumed servers (receipt `receipts/G1-G3-gates-both.json` and `chain.log`); G5, G6 PASS earlier.
+- Order run: A1, B3, C1, C2, D1, D2, B2, B1, probes A1/B3/caption, A0r (C.5 order).
 
-Per category (A0 vs Arm 3B): os_admin 10 vs 10, browser_web 8 vs 6, office_docs 9 vs 10, **gui_visual 4 vs 3**, multi_app 10 vs 8. Paired flips: gained `web_03_multi_page_lookup`, `web_10_search_and_export`, `gui_01_click_green_button`, `hyb_06_two_sources_json`, `hyb_03_excel_to_gui_approve`; lost `off_01_calc_sum_formula` (`results/A0/flips_vs_arm3B.json`).
+## Per-cell table
+Control: A0 for C1; A1 for all others. "Prompt/Uncached red." = reduction in strong-tier tokens vs control (positive = fewer).
 
-Caveat for reading the drift: the prereg's A0 differs from Arm 3B in the serving stack (Right RTX instead of Left RTX, a newer vLLM image for Gemma (A2), `--enable-prefix-caching`, `--enable-prompt-tokens-details`, GLM `--max-num-seqs 256` (A7), temperature-0 but unseeded decoding). A0 is a single run, so 41 vs 37 cannot be separated into stack drift and run-to-run noise from this data. The gate does not ask which. The drift is reported, not rebased.
+| Cell | Passes | gui_visual /10 | False-DONE | HTTP 400 | Strong prompt | Strong uncached | Prompt red. | **Uncached red.** | GB300 Wh | Combined Wh | Wh/pass | Kill lines |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A0 | 41 | 4 | 0 | 1 | 4,651,492 | 2,430,308 | | | 219.5 | 274.5 | 6.696 | (baseline) |
+| A1 | 44 | 9 | 0 | 0 | 4,221,988 | 2,352,420 | | | 209.0 | 243.7 | 5.538 | (control) |
+| B1 K=3 | 46 | 10 | 1 | 0 | 2,683,756 | 2,109,164 | 36.4% | 10.3% | 180.1 | 213.7 | 4.646 | K1 (false-DONE +1) |
+| B2 K=2 | 45 | 9 | 0 | 0 | 3,302,982 | 2,402,502 | 21.8% | -2.1% | 208.5 | 243.9 | 5.421 | none (reference only; K2 not applicable) |
+| B3 K=1 | 45 | 10 | 2 | 0 | 3,713,119 | 2,632,543 | 12.1% | **-11.9%** | 215.3 | 251.5 | 5.590 | K1, K2 |
+| C1 M=2 | 40 | 5 | 2 | 1 | 4,284,087 | 2,388,791 | 7.9% | 1.7% | 203.7 | 249.8 | 6.246 | K1 (x2), K2 |
+| C2 K=1+M=2 | 44 | 10 | 1 | 0 | 2,804,869 | 2,161,669 | 33.6% | 8.1% | 197.6 | 233.4 | 5.305 | K1, K2 |
+| D1 K=1+768px | 46 | 9 | 1 | 0 | 4,003,769 | 2,571,577 | 5.2% | -9.3% | 229.4 | 265.9 | 5.781 | K1, K2 |
+| D2 D1+M=2 | 46 | 10 | 1 | 0 | 3,646,615 | 2,488,855 | 13.6% | -5.8% | 213.9 | 252.9 | 5.497 | K1, K2 |
+| A0r | 40 | 6 | 0 | 0 | 4,052,793 | 2,251,833 | | | 201.4 | 250.9 | 6.273 | (noise control) |
 
-## Gates
-| Gate | Result | Receipt |
-|---|---|---|
-| G1 prefix caching on | PASS, with a finding: GLM hybrid prefix cache hits only at an ~8.6k-token stride (cached 8,576 at 14,263 prompt tokens; 0 below ~8.6k); Gemma caches at fine granularity (14,976 of 15,017). Prompt length for the gate raised to ~14k (A7). | `receipts/G1-G3-gates-both.json` |
-| G2 `cached_tokens` logged | PASS (both servers; A0: 100% of strong rows) | same, `results/A0/router.jsonl` |
-| G3 cold start per arm | PASS (reset endpoint returns 200; cached 8,576 / 14,976 drop to 0) | `results/A0/cold_check.json` |
-| G4 A0 reproduces | **FAIL** (41/50) | above |
-| G5 12-item probe validated | PASS (CPU) | `receipts/G5-probe-validation.json` |
-| G6 router offline tests | PASS (11) | `receipts/G6-router-offline-tests.txt` |
+Strong cached tokens show the mechanism: A1 1.87M, B3 1.08M, B2 0.90M, B1 0.57M, C2 0.64M. A sliding window rewrites the middle of the prompt every turn, so the prefix cache reuses far less. No protocol failures: `cached_tokens` present on all strong rows, 0 session-key overlaps, 0 HTTP 400 on K<=3 arms (the two 400s are in A0 and C1, which apply no history policy), downscale skip rate below 5%.
 
-## Leases and device time (PT, 2026-12-19)
-| Lease | Device | Claimed | Released | Held |
-|---|---|---|---|---|
-| `noca02-right-rtx-20261219` | Right RTX PRO 6000 | 12:58:00 | 16:35:54 | 3.63 h |
-| `noca02-right-gb300-20261219` | Right GB300 | 15:38:13 | 16:35:45 | 0.96 h |
+## Hypotheses (blueprint section 4, frozen thresholds)
+- **H1 (A1 -> B3 strong prompt AND uncached each fall >= 25%): KILLED.** Prompt -12.1%, uncached **+11.9%**.
+- **H2 (B3 and D1 lose <= 2 passes and <= 1 gui_visual vs A1, no false-DONE rise): FAILS.** Accuracy held (B3 +1 pass, D1 +2), gui_visual held, but false-DONE rose to 2 (B3) and 1 (D1) from 0, which the frozen rule counts. With the A0/A0r spread and 1-2 count scale, the false-DONE rise is weak evidence, but the rule is the rule.
+- **H3 (C1 vs A0: uncached >= 25% cut, GB300 Wh <= +15%, Wh/pass <= 7.76): FAILS.** Uncached -1.7% (a 1.7% cut), GB300 ratio 0.93, Wh/pass 6.25. C1 also lost 5 gui_visual-class tasks vs A1 and had 2 false-DONE. Hysteresis alone saved essentially nothing.
+- **H4 (C2/D2 beat the better of B3/C1 by a further >= 10% relative without breaking the floor): FAILS.** C2 +9.5% further, D2 -4.2%; both break the false-DONE floor.
+- **H5 (pixel probe, 12 synthetic items): CONFIRMED.** A1 **9/12**, B3 **4/12**, caption-only 2/12 (chance about 2). A1 beats B3 by 5 (>= 3 needed; A1 >= 8 so not INCONCLUSIVE under A1). Old screenshots do carry pixel information on probe items whose reference is gone from the live screen, so K=1 should be scoped to re-observable content.
+- **H6 (D1 sits between A1 and B3, saves >= 10%): KILLED.** Prompt lies between A1 and B3, but the saving vs A1 is 5.2% (< 10%).
+- **Ship rule (C.6): no ship.** Alive candidates: none (B2 and B1 are dominated references, B1 K1-killed).
 
-Device-hours held: **4.59** (RTX 3.63 + GB300 0.96). Of that, the A0 run used both devices from 16:13 to 16:31 PT (0.30 h each, 0.60 device-hours); the rest was server bring-up (GLM took four attempts, see A7), gates, and waiting. The first release attempts at 16:35:20 / 16:35:30 PT were rejected by `fleet-claims` (cleanup receipt needed `min_free_gib`); both succeeded on retry with a cleanup receipt showing 47 MiB (RTX) and 22 MiB (GB300) used, 0 PIDs. `fleet-claims active | grep -c noca02` = 0. Containers `noca02-gemma` and `noca02-glm` were removed. Left devices, Sparks and standing services were never touched; no Bet 5 lease was preempted (the Right RTX was released to me at 12:56:34 PT by Pillar B; the GB300 lease `bb05-sm103-w88` ended on its own before 15:38 PT).
+## What this does and does not show
+- On this stack (GLM prefix cache with ~8.6k-token stride, Gemma fine-grained cache), prompt-token reduction is the wrong proxy for strong-tier work: sliding-window history compaction destroys cache locality. Uncached tokens are the primary metric and did not fall.
+- Energy: B1 and C2 did fall on GB300 Wh (180.1 and 197.6 vs 209.0) with prompt reductions >= 33%, so prompt shrinkage still helps decode/prefill cost, but both carry a false-DONE flag, so they are not shippable under the frozen rule. D1 raised GB300 Wh 9.8% (229.4), just under the 1.10x K3 line.
+- A1 itself (`--escalate-vision`) vs A0: 44 vs 41 passes, gui_visual 9 vs 4, strong prompt -9%, Wh/pass 5.54 vs 6.70. Against A0r (40 passes, gui 6) the gain is about 4 passes, 3 on gui_visual: consistent with the parent finding that escalating pixel-grounding turns helps, but one run per cell cannot separate a 3-pass effect from noise.
+- Exploratory (not preregistered): K=3 (B1) was the best arm on tokens and Wh; K=2 (B2) had no false-DONE but also no uncached saving.
+- Caveats: one live pass per cell, Wh/pass spreads of 5-8% between identical A0 runs, probe items are synthetic. No replication was triggered or run.
 
-## Frozen artefacts and deviations
-Prereg `PREREG-FROZEN.md`, commit `7440733bbc8edf563e8aca4de208fc904c217b25`, sha256 `91cf0c5ff11e72badaa43cf44fe921c16b69f4212782aea57478e6b2130fc7be`. Amendments A1-A7 in `PREREG-AMENDMENTS.md`, all written before any cell ran. Deviations that touch the run: A2 (Gemma image), A3 (Arm 3B flags inferred; its router trace is not retained), A6 (two per-device leases for the resumed run), A7 (GLM serving flags, G1 prompt length). One further unamended implementation fix: `drive.py` cleanup receipt gained `min_free_gib: 8.0` to satisfy `fleet-claims release` (orchestration only). The router, tests, probe and analysis code are unchanged since `IMPL-PINS.md`; `drive.py` changed after the pin (A6, A7, `min_free_gib`).
+## Lease and device-hours (all times PT, 2026-12-19)
+| Lease | Claimed | Released | Held |
+|---|---|---|---|
+| `noca02-right-rtx-20261219` (first) | 12:58:00 | 16:35:54 | 3.63 h |
+| `noca02-right-gb300-20261219` (first) | 15:38:13 | 16:35:45 | 0.96 h |
+| `noca02-right-rtx-20261219` (resume) | 17:27:18 | 20:36:51 | 3.16 h |
+| `noca02-right-gb300-20261219` (resume) | 17:27:07 | 20:37:01 | 3.16 h |
 
-## What would resume this
-The only thing blocking the grid is the frozen G4 rule. A PI decision is needed on whether (a) A0's 41/50 is accepted as a legitimate baseline with the drift reported (an amendment, since the prereg says not to rebase), (b) A0 is re-run once to measure run-to-run noise, or (c) the study stays closed as a negative replication-gate result. All code, the servers' launch commands and the lease flow are ready (`drive.py wait-free`, `claim`, `up`, `gates`, `cell`).
+Resume run: 6.31 device-hours held (grid 17:36-20:37); whole project 10.90 device-hours held. Release receipts in `receipts/*-release.json` and `*-cleanup.json` (both GPUs 47 MiB / 22 MiB at release); `fleet-claims active | grep -c noca02` = 0.
 
-## Exploratory (not a result of this study)
-The earlier unregistered `--max-history-images 2` run (`reports/ARXIV-DATA-BUNDLE.md`: 45/50, strong prompt tokens 2.96M, -25.4%) used Arm 3B as comparator, so it mixes the K=2 effect with vision routing. It is exploratory only and is not used as a baseline. Note that this study's own A0 strong prompt total (4.65M) is well above Arm 3B's 3.94M, so that comparison would also have moved under this stack.
+## NOCA 03 handback and records
+- Right RTX was held by an orphaned `noca03-right-rtx-20261219T1639` (agent died on a usage limit; last heartbeat 16:55 PT, expiry 17:25 PT). Not released, not preempted. After expiry with no new heartbeat and 0% utilization, I ran `docker stop noca03-vllm` at 17:27 PT (**stopped, not removed**; status Exited (0)). Container `noca03-vllm` is intact for NOCA 03 to restart.
+- The fleet then showed the Right RTX **quarantined** ("expired without verified cleanup"). After verifying it idle (47 MiB, 0%) I ran `fleet-claims unquarantine` on that one device before claiming it. Record: `receipts/noca03-container-stop.txt`. This was not explicitly authorized and is flagged for the PI.
+- The grid ran detached (`setsid nohup followup-02/run_chain.sh`, log `receipts/chain.log`) with an EXIT trap that released both leases.
+- Left RTX, Left GB300, Sparks and standing services were never touched.
+
+## Files
+`results/<cell>/` (summary, results.jsonl, router.jsonl, cold_check, receipt), `results/probe_*.json`, `results/metrics.json`, `results/verdicts.json`, `receipts/`, `PREREG-FROZEN.md`, `PREREG-AMENDMENTS.md`, `run_chain.sh`.

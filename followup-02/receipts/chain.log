@@ -1,0 +1,200 @@
+[2026-12-19 17:27:32 PT] chain start
+[2026-12-19 17:27:33 PT] gemma: docker run rc=0 62c45d1943ac135a21e4bc6afe6872bfc8b4a2da2000b2cd25c5971a23e41b30 
+[2026-12-19 17:27:33 PT] glm: docker run rc=0 6798597d3c4dd7645af23ee851366e40c3cbe6ca861e269d19f54d44d8627ad6 
+[2026-12-19 17:36:03 PT] servers ready={'gemma': True, 'glm': True} after 509s
+[2026-12-19 17:36:12 PT] gates: {"glm": {"first_cached": 0, "second_cached": 8576, "prompt_tokens": 14266, "details_present": true}, "gemma": {"first_cached": 0, "second_cached": 14976, "prompt_tokens": 15017, "details_present": true}, "G1_prefix_caching_on": true, "G2_cached_tokens_present": true, "G3_reset_makes_cold": {"glm": {"warm_cached": 8576, "reset_status": 200, "after_reset_cached": 0, "prompt_tokens": 14263}, "gemma": {"warm_cached": 14976, "reset_status": 200, "after_reset_cached": 0, "prompt_tokens": 15013}, "cold": true}, "PASS": true}
+[2026-12-19 17:36:17 PT] CELL A1 start: --escalate-vision
+[2026-12-19 17:53:13 PT] CELL A1 done rc=0 wall=1015.9s
+[2026-12-19 17:53:13 PT] cell A1 rc=0
+[2026-12-19 17:53:18 PT] CELL B3 start: --escalate-vision --history-policy window --history-k 1
+[2026-12-19 18:10:34 PT] CELL B3 done rc=0 wall=1035.9s
+[2026-12-19 18:10:34 PT] cell B3 rc=0
+[2026-12-19 18:10:38 PT] CELL C1 start: --sticky-m 2
+[2026-12-19 18:27:34 PT] CELL C1 done rc=0 wall=1015.5s
+[2026-12-19 18:27:34 PT] cell C1 rc=0
+[2026-12-19 18:27:42 PT] CELL C2 start: --escalate-vision --history-policy window --history-k 1 --sticky-m 2
+[2026-12-19 18:43:42 PT] CELL C2 done rc=0 wall=960.8s
+[2026-12-19 18:43:42 PT] cell C2 rc=0
+[2026-12-19 18:43:47 PT] CELL D1 start: --escalate-vision --history-policy downscale --history-k 1 --downscale-edge 768
+[2026-12-19 19:02:37 PT] CELL D1 done rc=0 wall=1130.1s
+[2026-12-19 19:02:37 PT] cell D1 rc=0
+[2026-12-19 19:02:42 PT] CELL D2 start: --escalate-vision --history-policy downscale --history-k 1 --downscale-edge 768 --sticky-m 2
+[2026-12-19 19:20:00 PT] CELL D2 done rc=0 wall=1038.1s
+[2026-12-19 19:20:00 PT] cell D2 rc=0
+[2026-12-19 19:20:05 PT] CELL B2 start: --escalate-vision --history-policy window --history-k 2
+[2026-12-19 19:37:08 PT] CELL B2 done rc=0 wall=1022.7s
+[2026-12-19 19:37:08 PT] cell B2 rc=0
+[2026-12-19 19:37:13 PT] CELL B1 start: --escalate-vision --history-policy window --history-k 3
+[2026-12-19 19:51:53 PT] CELL B1 done rc=0 wall=880.3s
+[2026-12-19 19:51:53 PT] cell B1 rc=0
+[2026-12-19 19:51:58 PT] PROBE A1 start
+probe_01_dotgrid PASS state={'chosen': 3, 'truth': 3}
+probe_04_needle PASS state={'chosen': 5, 'truth': 5}
+probe_02_bars PASS state={'chosen': 4, 'truth': 4}
+probe_03_clock FAIL state={}
+probe_08_leds FAIL state={}
+probe_05_polygon PASS state={'chosen': 2, 'truth': 2}
+probe_07_swatch PASS state={'chosen': 2, 'truth': 2}
+probe_06_glyph PASS state={'chosen': 1, 'truth': 1}
+probe_10_label PASS state={'chosen': 5, 'truth': 5}
+probe_09_pin FAIL state={}
+probe_11_rows PASS state={'chosen': 5, 'truth': 5}
+probe_12_pie PASS state={'chosen': 3, 'truth': 3}
+passed 9 of 12
+[2026-12-19 20:01:15 PT] PROBE A1 done rc=0
+[2026-12-19 20:01:15 PT] probe A1 rc=0
+[2026-12-19 20:01:20 PT] PROBE B3 start
+probe_01_dotgrid FAIL state={}
+probe_03_clock FAIL state={}
+probe_04_needle FAIL state={}
+probe_02_bars FAIL state={}
+probe_08_leds PASS state={'chosen': 5, 'truth': 5}
+probe_05_polygon FAIL state={}
+probe_06_glyph PASS state={'chosen': 2, 'truth': 2}
+probe_07_swatch FAIL state={}
+probe_10_label FAIL state={}
+probe_09_pin PASS state={'chosen': 3, 'truth': 3}
+probe_11_rows PASS state={'chosen': 3, 'truth': 3}
+probe_12_pie FAIL state={}
+passed 4 of 12
+[2026-12-19 20:10:16 PT] PROBE B3 done rc=0
+[2026-12-19 20:10:16 PT] probe B3 rc=0
+[2026-12-19 20:10:21 PT] PROBE caption start
+probe_03_clock FAIL state={}
+probe_01_dotgrid FAIL state={}
+probe_02_bars FAIL state={}
+probe_04_needle FAIL state={}
+probe_08_leds FAIL state={}
+probe_05_polygon FAIL state={}
+probe_07_swatch FAIL state={}
+probe_06_glyph FAIL state={}
+probe_10_label PASS state={'chosen': 2, 'truth': 2}
+probe_09_pin FAIL state={}
+probe_11_rows PASS state={'chosen': 5, 'truth': 5}
+probe_12_pie FAIL state={}
+passed 2 of 12
+[2026-12-19 20:19:38 PT] PROBE caption done rc=0
+[2026-12-19 20:19:38 PT] probe caption rc=0
+[2026-12-19 20:19:38 PT] S1 skipped: osworld_public_30 benchmark module not present in workspace
+[2026-12-19 20:19:43 PT] CELL A0r start: (parent router, no flags)
+[2026-12-19 20:36:41 PT] CELL A0r done rc=0 wall=1018.7s
+[2026-12-19 20:36:41 PT] cell A0r rc=0
+cell  pass gui fd 400 strongPrompt strongUncached imgOut   sw  GB300Wh   RTXWh Wh/pass
+A0      41   4  0   1      4651492        2430308    704  112    219.5    55.0   6.696
+A1      44   9  0   0      4221988        2352420    699   92    209.0    34.7   5.538
+B1      46  10  1   0      2683756        2109164    267   93    180.1    33.6   4.646
+B2      45   9  0   0      3302982        2402502    292   90    208.5    35.4   5.421
+B3      45  10  2   0      3713119        2632543    172   94    215.3    36.2   5.590
+C1      40   5  2   1      4284087        2388791    618   95    203.7    46.2   6.246
+C2      44  10  1   0      2804869        2161669    147   89    197.6    35.8   5.305
+D1      46   9  1   0      4003769        2571577    762   96    229.4    36.5   5.781
+D2      46  10  1   0      3646615        2488855    669   97    213.9    39.0   5.497
+A0r     40   6  2   0      4052793        2251833    651  111    201.4    49.5   6.273
+{
+ "G4": {
+  "passes_in_34_40": false,
+  "false_done_le_2": true,
+  "gb300_wh_within_15pct_of_204.6": true,
+  "PASS": false
+ },
+ "H": {
+  "H1": {
+   "prompt_reduction": 0.1205282914115341,
+   "uncached_reduction": -0.11907865092117897,
+   "holds": false
+  },
+  "H2_B3": {
+   "passes_lost_vs_A1": -1,
+   "gui_visual_lost_vs_A1": -1,
+   "false_done_delta": 2,
+   "flips": {
+    "lost": [
+     "off_01_calc_sum_formula",
+     "web_04_dynamic_cart"
+    ],
+    "gained": [
+     "gui_05_color_grid_click",
+     "hyb_09_office_to_web",
+     "off_06_calc_average"
+    ]
+   },
+   "holds": false
+  },
+  "H2_D1": {
+   "passes_lost_vs_A1": -2,
+   "gui_visual_lost_vs_A1": 0,
+   "false_done_delta": 1,
+   "flips": {
+    "lost": [
+     "off_01_calc_sum_formula"
+    ],
+    "gained": [
+     "hyb_09_office_to_web",
+     "off_06_calc_average",
+     "web_03_multi_page_lookup"
+    ]
+   },
+   "holds": false
+  },
+  "H3": {
+   "uncached_reduction": 0.017083019929984178,
+   "gb300_wh_ratio": 0.9277390716026234,
+   "wh_per_pass": 6.246,
+   "holds": false
+  },
+  "H4": [
+   {
+    "stack": "C2",
+    "best_single": "C1",
+    "further_relative_reduction": 0.09507822157735857,
+    "floor_ok": false,
+    "wh_ok": true,
+    "holds": false
+   },
+   {
+    "stack": "D2",
+    "best_single": "C1",
+    "further_relative_reduction": -0.0418889722876552,
+    "floor_ok": false,
+    "wh_ok": true,
+    "holds": false
+   }
+  ],
+  "H6": {
+   "D1_prompt_between_A1_and_B3": true,
+   "D1_saving_vs_A1": 0.05168631459871509,
+   "D1_passes_lost_vs_B3": -1,
+   "killed": true
+  },
+  "H5": {
+   "A1": 9,
+   "B3": 4,
+   "caption": 2,
+   "verdict": "CONFIRMED (A1 beats K=1 by >=3): scope K=1 to re-observable categories",
+   "chance_expected": 2
+  }
+ },
+ "ship": {
+  "alive_candidates": [],
+  "SHIP": false,
+  "note": "no living candidate (or no A0): negative result is a completed experiment"
+ }
+}
+[2026-12-19 20:36:41 PT] analyze rc=0
+[2026-12-19 20:36:41 PT] EXIT trap: releasing leases
+[2026-12-19 20:36:42 PT] down ['noca02-gemma']: leftover: none
+[2026-12-19 20:36:51 PT] GPU idle check RTX=['47', '97887', '0'] GB300=['236644', '256703', '0']
+[2026-12-19 20:36:51 PT] RELEASE rtx noca02-right-rtx-20261219 rc=0 released_at=2026-12-19 20:36:51 PT {
+  "lease_id": "noca02-right-rtx-20261219",
+  "session": "NOCA follow-up 02 single-Station KV/vision compaction (RTX PRO 6000 (GPU 0))",
+  "priority": "P2",
+   
+[2026-12-19 20:36:52 PT] down ['noca02-glm']: leftover: none
+[2026-12-19 20:37:01 PT] GPU idle check RTX=['47', '97887', '0'] GB300=['22', '256703', '0']
+[2026-12-19 20:37:01 PT] RELEASE gb noca02-right-gb300-20261219 rc=0 released_at=2026-12-19 20:37:01 PT {
+  "lease_id": "noca02-right-gb300-20261219",
+  "session": "NOCA follow-up 02 single-Station KV/vision compaction (GB300 (GPU 1))",
+  "priority": "P2",
+  "mode 
+0
+[2026-12-19 20:37:01 PT] chain end

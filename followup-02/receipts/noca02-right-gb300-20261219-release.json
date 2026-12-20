@@ -22,16 +22,16 @@
     "GPU-832a1d0d-afa0-df57-97f4-ae0fe6d69d2b"
   ],
   "unscoped": false,
-  "acquired_at": "2026-12-19T23:38:13.065548+00:00",
-  "heartbeat_at": "2026-12-20T00:34:14.813438+00:00",
-  "expires_at": "2026-12-20T01:04:14.813438+00:00",
+  "acquired_at": "2026-12-20T01:27:07.465600+00:00",
+  "heartbeat_at": "2026-12-20T04:35:13.068927+00:00",
+  "expires_at": "2026-12-20T05:05:13.068927+00:00",
   "preempt_requested_at": null,
   "preempted_by": null,
   "cleanup_receipt": {
     "verified": true,
     "lease_id": "noca02-right-gb300-20261219",
-    "generation": 1068,
-    "checked_at": "2026-12-20T00:35:45.593436Z",
+    "generation": 1073,
+    "checked_at": "2026-12-20T04:37:01.364562Z",
     "resources": {
       "GPU-832a1d0d-afa0-df57-97f4-ae0fe6d69d2b": {
         "compute_pids": [],
@@ -44,8 +44,8 @@
       }
     }
   },
-  "claimed": "2026-12-19T23:38:13.065548+00:00",
-  "generation": 1068,
-  "released": "2026-12-20T00:35:45.620637+00:00",
+  "claimed": "2026-12-20T01:27:07.465600+00:00",
+  "generation": 1073,
+  "released": "2026-12-20T04:37:01.392532+00:00",
   "outcome": "NOCA follow-up 02 gb completed"
 }

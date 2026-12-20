@@ -2,8 +2,8 @@
  "cleanup_receipt": {
   "verified": true,
   "lease_id": "noca02-right-gb300-20261219",
-  "generation": 1068,
-  "checked_at": "2026-12-20T00:35:45.593436Z",
+  "generation": 1073,
+  "checked_at": "2026-12-20T04:37:01.364562Z",
   "resources": {
    "GPU-832a1d0d-afa0-df57-97f4-ae0fe6d69d2b": {
     "compute_pids": [],

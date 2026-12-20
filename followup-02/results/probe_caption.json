@@ -1,0 +1,9 @@
+{
+ "cell": "caption",
+ "n": 12,
+ "passed": 2,
+ "ids_passed": [
+  "probe_10_label",
+  "probe_11_rows"
+ ]
+}

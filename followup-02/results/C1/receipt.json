@@ -1,0 +1,61 @@
+{
+ "cell": "C1",
+ "arm": "noca02-C1",
+ "router_args": [
+  "--sticky-m",
+  "2"
+ ],
+ "router_sha256": "02f42618ebbbe2ac709d8b9d0051039fb9e0e2ab86b7605169ebe80cd6aa4d92",
+ "git_head": "59c111cd062b6faa08dd3781b079e9c743bdd57a",
+ "started": "2026-12-19 18:10:38 PT",
+ "lease": "noca02-right-rtx-20261219",
+ "serving": {
+  "gemma": {
+   "cmd": "docker rm -f noca02-gemma >/dev/null 2>&1 || true; docker run -d --name noca02-gemma --gpus \"device=GPU-2fd00932-6173-73f2-9bf0-33854c69b3ac\" --ipc=host --shm-size=16g -p 0.0.0.0:18902:8000 -e HF_HUB_OFFLINE=1 -e VLLM_NO_USAGE_STATS=1 -e VLLM_SERVER_DEV_MODE=1  -v /mnt/nas-models/hf-archive/nvidia__Gemma-4-31B-IT-NVFP4:/model:ro d835af2c76ac /model --served-model-name gemma-4-31b-nvfp4 --trust-remote-code --host 0.0.0.0 --port 8000 --max-model-len 32768 --max-num-seqs 32 --gpu-memory-utilization 0.85 --enable-auto-tool-choice --tool-call-parser gemma4 --reasoning-parser gemma4 --enable-prefix-caching --enable-prompt-tokens-details",
+   "cid": "62c45d1943ac135a21e4bc6afe6872bfc8b4a2da2000b2cd25c5971a23e41b30",
+   "started": "2026-12-19 17:27:33 PT"
+  },
+  "image": "d835af2c76ac",
+  "inspect_rtx": "\n/noca02-gemma sha256:d835af2c76ac370346ada7d8e8e61152fbf0a401b03f7732be3039fb49951d67 [/model --served-model-name gemma-4-31b-nvfp4 --trust-remote-code --host 0.0.0.0 --port 8000 --max-model-len 32768 --max-num-seqs 32 --gpu-memory-utilization 0.85 --enable-auto-tool-choice --tool-call-parser gemma4 --reasoning-parser gemma4 --enable-prefix-caching --enable-prompt-tokens-details] [{ 0 [GPU-2fd00932-6173-73f2-9bf0-33854c69b3ac] [[gpu]] map[]}]\n",
+  "glm": {
+   "cmd": "docker rm -f noca02-glm >/dev/null 2>&1 || true; docker run -d --name noca02-glm --gpus \"device=GPU-832a1d0d-afa0-df57-97f4-ae0fe6d69d2b\" --ipc=host --shm-size=32g -p 0.0.0.0:18910:8000 -e HF_HUB_OFFLINE=1 -e VLLM_NO_USAGE_STATS=1 -e VLLM_SERVER_DEV_MODE=1 -e VLLM_ENGINE_READY_TIMEOUT_S=3000 -e VLLM_USE_RUST_FRONTEND=1 -v /home/exx/noca02-cache:/root/.cache  -v /models/hf/nvidia__GLM-5.3-Flash-NVFP4:/model:ro d835af2c76ac /model --served-model-name glm-5.3-flash --trust-remote-code --host 0.0.0.0 --port 8000 --max-model-len 65536 --max-num-seqs 256 --gpu-memory-utilization 0.90 --enable-auto-tool-choice --tool-call-parser glm47 --reasoning-parser glm45 --enable-prefix-caching --enable-prompt-tokens-details",
+   "cid": "6798597d3c4dd7645af23ee851366e40c3cbe6ca861e269d19f54d44d8627ad6",
+   "started": "2026-12-19 17:27:33 PT"
+  },
+  "inspect_gb": "/noca02-glm sha256:d835af2c76ac370346ada7d8e8e61152fbf0a401b03f7732be3039fb49951d67 [/model --served-model-name glm-5.3-flash --trust-remote-code --host 0.0.0.0 --port 8000 --max-model-len 65536 --max-num-seqs 256 --gpu-memory-utilization 0.90 --enable-auto-tool-choice --tool-call-parser glm47 --reasoning-parser glm45 --enable-prefix-caching --enable-prompt-tokens-details] [{ 0 [GPU-832a1d0d-afa0-df57-97f4-ae0fe6d69d2b] [[gpu]] map[]}]\n/noca02-gemma sha256:d835af2c76ac370346ada7d8e8e61152fbf0a401b03f7732be3039fb49951d67 [/model --served-model-name gemma-4-31b-nvfp4 --trust-remote-code --host 0.0.0.0 --port 8000 --max-model-len 32768 --max-num-seqs 32 --gpu-memory-utilization 0.85 --enable-auto-tool-choice --tool-call-parser gemma4 --reasoning-parser gemma4 --enable-prefix-caching --enable-prompt-tokens-details] [{ 0 [GPU-2fd00932-6173-73f2-9bf0-33854c69b3ac] [[gpu]] map[]}]\n",
+  "inspect_rtx_gb": "/noca02-glm sha256:d835af2c76ac370346ada7d8e8e61152fbf0a401b03f7732be3039fb49951d67 [/model --served-model-name glm-5.3-flash --trust-remote-code --host 0.0.0.0 --port 8000 --max-model-len 65536 --max-num-seqs 256 --gpu-memory-utilization 0.90 --enable-auto-tool-choice --tool-call-parser glm47 --reasoning-parser glm45 --enable-prefix-caching --enable-prompt-tokens-details] [{ 0 [GPU-832a1d0d-afa0-df57-97f4-ae0fe6d69d2b] [[gpu]] map[]}]\n/noca02-gemma sha256:d835af2c76ac370346ada7d8e8e61152fbf0a401b03f7732be3039fb49951d67 [/model --served-model-name gemma-4-31b-nvfp4 --trust-remote-code --host 0.0.0.0 --port 8000 --max-model-len 32768 --max-num-seqs 32 --gpu-memory-utilization 0.85 --enable-auto-tool-choice --tool-call-parser gemma4 --reasoning-parser gemma4 --enable-prefix-caching --enable-prompt-tokens-details] [{ 0 [GPU-2fd00932-6173-73f2-9bf0-33854c69b3ac] [[gpu]] map[]}]\n"
+ },
+ "run_study_cmd": [
+  "/home/stephen/projects/RonanLabs/workspace/research/2026-12-18-noca-local-study/.venv/bin/python",
+  "/home/stephen/projects/RonanLabs/workspace/research/2026-12-18-noca-local-study/scripts/run_study.py",
+  "--suite",
+  "osworld",
+  "--subset",
+  "all",
+  "--arm-name",
+  "noca02-C1",
+  "--default-model",
+  "leash-router",
+  "--default-url",
+  "http://127.0.0.1:18091/v1",
+  "--planner-model",
+  "leash-router",
+  "--planner-url",
+  "http://127.0.0.1:18091/v1",
+  "--workers",
+  "4",
+  "--max-output-tokens",
+  "3072",
+  "--power-host",
+  "station-right",
+  "--power-gpu",
+  "0",
+  "--power-host-2",
+  "station-right",
+  "--power-gpu-2",
+  "1"
+ ],
+ "finished": "2026-12-19 18:27:34 PT",
+ "wall_s": 1015.5,
+ "rc": 0
+}

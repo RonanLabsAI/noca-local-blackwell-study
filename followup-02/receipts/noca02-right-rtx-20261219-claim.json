@@ -22,12 +22,12 @@
     "GPU-2fd00932-6173-73f2-9bf0-33854c69b3ac"
   ],
   "unscoped": false,
-  "acquired_at": "2026-12-19T20:58:00.326160+00:00",
-  "heartbeat_at": "2026-12-19T20:58:00.326160+00:00",
-  "expires_at": "2026-12-19T21:28:00.326160+00:00",
+  "acquired_at": "2026-12-20T01:27:18.503802+00:00",
+  "heartbeat_at": "2026-12-20T01:27:18.503802+00:00",
+  "expires_at": "2026-12-20T01:57:18.503802+00:00",
   "preempt_requested_at": null,
   "preempted_by": null,
   "cleanup_receipt": null,
-  "claimed": "2026-12-19T20:58:00.326160+00:00",
-  "generation": 1059
+  "claimed": "2026-12-20T01:27:18.503802+00:00",
+  "generation": 1074
 }

@@ -1,0 +1,15 @@
+{
+ "glm": {
+  "warm_cached": 8576,
+  "reset_status": 200,
+  "after_reset_cached": 0,
+  "prompt_tokens": 14263
+ },
+ "gemma": {
+  "warm_cached": 14976,
+  "reset_status": 200,
+  "after_reset_cached": 0,
+  "prompt_tokens": 15013
+ },
+ "cold": true
+}
