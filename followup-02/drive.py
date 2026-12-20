@@ -158,9 +158,9 @@ def preempted() -> bool:
 # ------------------------------------------------------------------ servers
 def glm_cmd() -> str:
     return (f'docker rm -f noca02-glm >/dev/null 2>&1 || true; docker run -d --name noca02-glm --gpus "device={GB}" --ipc=host --shm-size=32g '
-            f'-p 0.0.0.0:{GLM_PORT}:8000 -e HF_HUB_OFFLINE=1 -e VLLM_NO_USAGE_STATS=1 -e VLLM_SERVER_DEV_MODE=1 {os.environ.get("NOCA02_EXTRA_ENV","")} '
+            f'-p 0.0.0.0:{GLM_PORT}:8000 -e HF_HUB_OFFLINE=1 -e VLLM_NO_USAGE_STATS=1 -e VLLM_SERVER_DEV_MODE=1 -e VLLM_ENGINE_READY_TIMEOUT_S=3000 -e VLLM_USE_RUST_FRONTEND=1 -v /home/exx/noca02-cache:/root/.cache {os.environ.get("NOCA02_EXTRA_ENV","")} '
             f'-v /models/hf/nvidia__GLM-5.3-Flash-NVFP4:/model:ro {IMG} /model --served-model-name glm-5.3-flash --trust-remote-code --host 0.0.0.0 --port 8000 '
-            f'--max-model-len 65536 --gpu-memory-utilization 0.90 --enable-auto-tool-choice --tool-call-parser glm47 --reasoning-parser glm45 '
+            f'--max-model-len 65536 --max-num-seqs 256 --gpu-memory-utilization 0.90 --enable-auto-tool-choice --tool-call-parser glm47 --reasoning-parser glm45 '
             f'--enable-prefix-caching --enable-prompt-tokens-details')
 
 
@@ -212,7 +212,7 @@ def cmd_up(a):
 
 
 # ------------------------------------------------------------------ gates
-WARM = ("The quick brown fox jumps over the lazy dog. " * 260)[:3200] + " Summarise in one word."
+WARM = ("alpha bravo charlie delta echo foxtrot golf hotel india juliet 9000. " * 750)  # ~14k tokens: GLM prefix cache only hits at an ~8.6k-token stride (amendment A7)
 
 
 def chat(port, model, prompt=WARM, max_tokens=8):

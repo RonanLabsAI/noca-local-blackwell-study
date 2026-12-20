@@ -1,0 +1,33 @@
+{
+  "lease_id": "noca02-right-gb300-20261219",
+  "session": "NOCA follow-up 02 single-Station KV/vision compaction (GB300 (GPU 1))",
+  "priority": "P2",
+  "mode": "exclusive",
+  "host": "station-right",
+  "stations": [
+    "right"
+  ],
+  "resource_ids": [
+    "GPU-832a1d0d-afa0-df57-97f4-ae0fe6d69d2b"
+  ],
+  "resource": "station-right GB300 (GPU 1) ONLY; Left RTX (studio-comfyui-8188), Left GB300, Sparks untouched",
+  "power_watts": 750,
+  "max_release_s": 120,
+  "ttl_s": 1800,
+  "id": "noca02-right-gb300-20261219",
+  "owner": "NOCA follow-up 02 single-Station KV/vision compaction (GB300 (GPU 1))",
+  "product_id": null,
+  "unit_id": null,
+  "gpu_uuids": [
+    "GPU-832a1d0d-afa0-df57-97f4-ae0fe6d69d2b"
+  ],
+  "unscoped": false,
+  "acquired_at": "2026-12-19T23:38:13.065548+00:00",
+  "heartbeat_at": "2026-12-19T23:38:13.065548+00:00",
+  "expires_at": "2026-12-20T00:08:13.065548+00:00",
+  "preempt_requested_at": null,
+  "preempted_by": null,
+  "cleanup_receipt": null,
+  "claimed": "2026-12-19T23:38:13.065548+00:00",
+  "generation": 1068
+}

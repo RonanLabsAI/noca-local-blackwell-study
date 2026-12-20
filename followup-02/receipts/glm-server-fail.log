@@ -1,0 +1,121 @@
+(EngineCore pid=371) INFO 12-19 23:46:08 [interface.py:805] Setting kv cache block size to 128 for DEEPSEEK_V32_INDEXER/KPOOL_TAIL/FLASHINFER_MLA_SPARSE backend(s).
+(EngineCore pid=371) INFO 12-19 23:46:08 [interface.py:1195] Setting attention block size to 8576 tokens to ensure that attention page size is >= mamba page size.
+(EngineCore pid=371) INFO 12-19 23:46:08 [interface.py:1222] Padding mamba page size by 1.13% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=371) INFO 12-19 23:46:08 [utils.py:428] Using BLHNC KV cache layout.
+(EngineCore pid=371) WARNING 12-19 23:46:11 [encoder_cache_manager.py:456] Raising encoder_cache_size from 16384 to 242242 tokens so one video item fits.
+(EngineCore pid=371) INFO 12-19 23:46:12 [encoder_runner.py:133] Encoder cache will be initialized with a budget of 242242 tokens, and profiled with 1 video items of the maximum feature size.
+/usr/local/lib/python3.14/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/dsl.py:2300: UserWarning: Argument aux_data (position 19) cannot be converted to a JitArgument for function 'cutlass___call___vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__Tensorgmemoi64i641_Tensorgmemoi64i641_Tensorgmemoi64i641_Tensorgmemoi64i641_None_0125_T'. Its type `<class 'vllm.vllm_flash_attn.cute.utils.AuxData'>` is not supported. If the value is known at compile time, annotate it: `aux_data: Constexpr`. Otherwise, implement the `JitArgument` or `DynamicExpression` protocol for type `<class 'vllm.vllm_flash_attn.cute.utils.AuxData'>`, or register a custom argument adapter.
+  exe_args, func_types, adapted_args = self.generate_mlir_function_types(
+(EngineCore pid=371) INFO 12-19 23:46:17 [encoder_runner.py:155] Encoder cache can hold 242242 tokens of video embeddings across requests (1.85 GiB, taken from the KV cache).
+[23:46:29] : Warning: T.vectorized loop over `i_hci` with extent 4 is lowered as a serial loop because TileLang could not find a valid vectorization plan. Scalar accumulator updates inside the loop are a common cause; move reductions to T.unroll or T.serial if this is intended.
+2026-12-19 23:46:30,863 - INFO - cute_dsl_core.py:216 - flashinfer.jit: Compiling CuTe-DSL kernel mm_fp4_sm103a_cute_dsl/sf16_t256x256_c2x1_swap0_pf0_sm100_tmax_pdl1_bfloat16_ptax_l2ab_el_b1_mac76
+2026-12-19 23:46:31,511 - INFO - cute_dsl_core.py:342 - flashinfer.jit: Persisted CuTe-DSL kernel to /root/.cache/flashinfer/0.7.6/103a/cached_ops/mm_fp4_sm103a_cute_dsl/sf16_t256x256_c2x1_swap0_pf0_sm100_tmax_pdl1_bfloat16_ptax_l2ab_el_b1_mac76.o
+[2026-12-19 23:46:34.661] [info] TRT-LLM fused MoE cooperative launch SM allocation: 144 SMs used for MoE, 8 SMs reserved for overlapping kernels (total SMs: 152)
+2026-12-19 23:46:20  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `mhc_pre_big_fuse_with_norm_tilelang` with `out_idx=None`
+2026-12-19 23:46:28  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `mhc_pre_big_fuse_with_norm_tilelang`
+2026-12-19 23:46:29  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `mhc_post_tilelang` with `out_idx=None`
+2026-12-19 23:46:30  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `mhc_post_tilelang`
+(EngineCore pid=371) INFO 12-19 23:46:43 [gpu_worker.py:862] Available KV cache memory: 37.38 GiB
+(EngineCore pid=371) INFO 12-19 23:46:43 [kv_cache_utils.py:908] kv cache group sizes (8576, 8576, 8576, 8576, 8576, 4)
+(EngineCore pid=371) INFO 12-19 23:46:43 [kv_cache_utils.py:909] kv lcm block sizes 8576
+(EngineCore pid=371) INFO 12-19 23:46:43 [indexer.py:1083] DSA indexer decode path: use_flattening=False supports_varlen=True (next_n=1, use_fp4_cache=False)
+(EngineCore pid=371) INFO 12-19 23:46:43 [kernel_warmup.py:298] JIT kernel warmup starting.
+
+JIT kernel warmup (246 compile keys):   0%|          | 0/14 [00:00<?, ?kernel/s]
+JIT kernel warmup (246 compile keys):  71%|███████▏  | 10/14 [03:06<01:14, 18.65s/kernel, MhcPreBigFuseTileLangKernel (22 keys)]
+JIT kernel warmup (246 compile keys):  86%|████████▌ | 12/14 [03:10<00:29, 14.92s/kernel, MhcFusedTileLangKernel (3 keys)]      /usr/local/lib/python3.14/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/dsl.py:2300: UserWarning: Argument aux_data (position 19) cannot be converted to a JitArgument for function 'cutlass___call___vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__FakeTensorBFloat16div1div1div1i64div8i64div81_FakeTensorBFloat16div1div1div1i64div8i64d'. Its type `<class 'vllm.vllm_flash_attn.cute.utils.AuxData'>` is not supported. If the value is known at compile time, annotate it: `aux_data: Constexpr`. Otherwise, implement the `JitArgument` or `DynamicExpression` protocol for type `<class 'vllm.vllm_flash_attn.cute.utils.AuxData'>`, or register a custom argument adapter.
+  exe_args, func_types, adapted_args = self.generate_mlir_function_types(
+
+JIT kernel warmup (246 compile keys):  93%|█████████▎| 13/14 [03:37<00:16, 16.57s/kernel, FA4MLAPrefillKernel (28 keys)]  
+JIT kernel warmup (246 compile keys): 100%|██████████| 14/14 [03:38<00:00, 14.04s/kernel, FA4SplitKVCombineKernel (3 keys)]
+JIT kernel warmup (246 compile keys): 100%|██████████| 14/14 [03:38<00:00, 15.59s/kernel, FA4SplitKVCombineKernel (3 keys)]
+(EngineCore pid=371) INFO 12-19 23:50:21 [kernel_warmup.py:308] JIT kernel warmup finished in 218.73s.
+(EngineCore pid=371) INFO 12-19 23:50:21 [kernel_warmup.py:165] Warming up ll_bf16 router GEMM kernels for shapes: ((4096, 288),).
+(EngineCore pid=371) INFO 12-19 23:50:23 [cutedsl_warmup.py:107] Warming up CuTeDSL compile_units=17 names=('shape-dynamic skinny GEMM',).
+
+Compiling CuTeDSL kernels:   0%|          | 0/17 [00:00<?, ?it/s]
+Compiling CuTeDSL kernels:   6%|▌         | 1/17 [00:00<00:03,  5.10it/s]
+Compiling CuTeDSL kernels:  12%|█▏        | 2/17 [00:00<00:03,  4.49it/s]
+Compiling CuTeDSL kernels:  18%|█▊        | 3/17 [00:00<00:03,  3.80it/s]
+Compiling CuTeDSL kernels:  24%|██▎       | 4/17 [00:00<00:02,  4.42it/s]
+Compiling CuTeDSL kernels:  29%|██▉       | 5/17 [00:01<00:02,  4.92it/s]
+Compiling CuTeDSL kernels:  35%|███▌      | 6/17 [00:01<00:02,  3.89it/s]
+Compiling CuTeDSL kernels:  41%|████      | 7/17 [00:01<00:02,  4.11it/s]
+Compiling CuTeDSL kernels:  47%|████▋     | 8/17 [00:01<00:02,  3.87it/s]
+Compiling CuTeDSL kernels:  53%|█████▎    | 9/17 [00:02<00:01,  4.25it/s]
+Compiling CuTeDSL kernels:  59%|█████▉    | 10/17 [00:02<00:01,  4.16it/s]
+Compiling CuTeDSL kernels:  65%|██████▍   | 11/17 [00:03<00:02,  2.15it/s]
+Compiling CuTeDSL kernels:  71%|███████   | 12/17 [00:03<00:02,  1.99it/s]
+Compiling CuTeDSL kernels:  76%|███████▋  | 13/17 [00:04<00:01,  2.39it/s]
+Compiling CuTeDSL kernels:  82%|████████▏ | 14/17 [00:04<00:01,  2.80it/s]
+Compiling CuTeDSL kernels:  88%|████████▊ | 15/17 [00:04<00:00,  2.93it/s]
+Compiling CuTeDSL kernels:  94%|█████████▍| 16/17 [00:04<00:00,  3.07it/s]
+Compiling CuTeDSL kernels: 100%|██████████| 17/17 [00:05<00:00,  3.19it/s]
+Compiling CuTeDSL kernels: 100%|██████████| 17/17 [00:05<00:00,  3.23it/s]
+(EngineCore pid=371) INFO 12-19 23:50:28 [kernel_warmup.py:650] Skipping FlashInfer autotuning for ops ('fp4_gemm', 'trtllm_batch_decode_mla')
+(EngineCore pid=371) INFO 12-19 23:50:28 [kernel_warmup.py:663] Using FlashInfer managed autotune cache (root=flashinfer default). Pass --disable-flashinfer-autotune to skip autotuning.
+2026-12-19 23:50:28,411 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-19 23:50:28,416 - INFO - autotune_cache.py:616 - flashinfer.jit: [Autotuner]: Managed autotune cache attached for this process: ManagedAutotuneCache(env_dir='/root/.cache/flashinfer/autotune/v2/d6bc6015b24fa313', hits=0, misses=0)
+(EngineCore pid=371) INFO 12-19 23:50:28 [kernel_warmup.py:548] Running FlashInfer autotune with 16384 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192, 16384).
+
+[AutoTuner]: Tuning flashinfer::trtllm_fp4_block_scale_moe:   0%|          | 0/22 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning flashinfer::trtllm_fp4_block_scale_moe:   5%|▍         | 1/22 [00:05<01:51,  5.33s/profile]
+[AutoTuner]: Tuning flashinfer::trtllm_fp4_block_scale_moe:   9%|▉         | 2/22 [00:08<01:19,  3.98s/profile]
+[AutoTuner]: Tuning flashinfer::trtllm_fp4_block_scale_moe:  14%|█▎        | 3/22 [00:11<01:11,  3.77s/profile]
+[AutoTuner]: Tuning flashinfer::trtllm_fp4_block_scale_moe:  18%|█▊        | 4/22 [00:16<01:13,  4.07s/profile]
+[AutoTuner]: Tuning flashinfer::trtllm_fp4_block_scale_moe:  23%|██▎       | 5/22 [00:22<01:19,  4.66s/profile]
+[AutoTuner]: Tuning flashinfer::trtllm_fp4_block_scale_moe:  27%|██▋       | 6/22 [00:30<01:33,  5.82s/profile]
+[AutoTuner]: Tuning flashinfer::trtllm_fp4_block_scale_moe:  32%|███▏      | 7/22 [00:40<01:47,  7.15s/profile]
+[AutoTuner]: Tuning flashinfer::trtllm_fp4_block_scale_moe:  36%|███▋      | 8/22 [00:50<01:55,  8.27s/profile]
+[AutoTuner]: Tuning flashinfer::trtllm_fp4_block_scale_moe:  41%|████      | 9/22 [01:02<02:01,  9.36s/profile]
+[AutoTuner]: Tuning flashinfer::trtllm_fp4_block_scale_moe:  45%|████▌     | 10/22 [01:18<02:15, 11.28s/profile]
+[AutoTuner]: Tuning flashinfer::trtllm_fp4_block_scale_moe:  50%|█████     | 11/22 [01:37<02:32, 13.83s/profile]
+[AutoTuner]: Tuning flashinfer::trtllm_fp4_block_scale_moe:  55%|█████▍    | 12/22 [01:59<02:42, 16.30s/profile]
+[AutoTuner]: Tuning flashinfer::trtllm_fp4_block_scale_moe:  59%|█████▉    | 13/22 [02:14<02:22, 15.81s/profile]
+[AutoTuner]: Tuning flashinfer::trtllm_fp4_block_scale_moe:  64%|██████▎   | 14/22 [02:30<02:06, 15.85s/profile][0;36m(RustFrontend pid=372)[0m [31mERROR[0m [90m12-19 23:53:21[0m [90m[cmd/src/main.rs:154][0m process failed with error: failed to connect to engine core
+
+Caused by:
+  engine input registration timed out after 600s
+
+Traceback (most recent call last):
+  File "/usr/local/bin/vllm", line 10, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/entrypoints/cli/main.py", line 117, in main
+    args.dispatch_function(args)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/entrypoints/cli/serve.py", line 153, in cmd
+    run_multi_api_server(args)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/entrypoints/cli/serve.py", line 358, in run_multi_api_server
+    with launch_core_engines(
+         ~~~~~~~~~~~~~~~~~~~^
+        vllm_config, executor_class, collect_stats, addresses
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as engine_launch:
+    ^
+  File "/usr/lib/python3.14/contextlib.py", line 148, in __exit__
+    next(self.gen)
+    ~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/engine/utils.py", line 1410, in launch_core_engines
+    wait_for_engine_startup(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        handshake_socket,
+        ^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        launch,
+        ^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/engine/utils.py", line 1489, in wait_for_engine_startup
+    raise RuntimeError(
+    ...<3 lines>...
+    )
+RuntimeError: Frontend process failed during engine core initialization. See root cause above. Failed frontend proc(s): {'RustFrontend': 1}
+(MainProcess pid=1) INFO 12-19 23:53:21 [utils.py:725] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=371) INFO 12-19 23:53:21 [core.py:1737] [shutdown] EngineCore: trigger received signal=SIGTERM
+(MainProcess pid=1) WARNING 12-19 23:53:26 [utils.py:745] [shutdown] Process manager: force killing remaining processes count=1
+(MainProcess pid=1) WARNING 12-19 23:53:26 [utils.py:750] [shutdown] Process manager: force killing remaining process EngineCore pid 371
+
+[AutoTuner]: Tuning flashinfer::trtllm_fp4_block_scale_moe:  68%|██████▊   | 15/22 [02:48<01:54, 16.42s/profile]/usr/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-inno9ud_'}
+  warnings.warn(

@@ -1,0 +1,32 @@
+{
+ "glm": {
+  "first_cached": 0,
+  "second_cached": 8576,
+  "prompt_tokens": 14266,
+  "details_present": true
+ },
+ "gemma": {
+  "first_cached": 0,
+  "second_cached": 14976,
+  "prompt_tokens": 15017,
+  "details_present": true
+ },
+ "G1_prefix_caching_on": true,
+ "G2_cached_tokens_present": true,
+ "G3_reset_makes_cold": {
+  "glm": {
+   "warm_cached": 8576,
+   "reset_status": 200,
+   "after_reset_cached": 0,
+   "prompt_tokens": 14263
+  },
+  "gemma": {
+   "warm_cached": 14976,
+   "reset_status": 200,
+   "after_reset_cached": 0,
+   "prompt_tokens": 15013
+  },
+  "cold": true
+ },
+ "PASS": true
+}

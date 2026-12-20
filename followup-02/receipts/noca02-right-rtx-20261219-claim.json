@@ -1,0 +1,33 @@
+{
+  "lease_id": "noca02-right-rtx-20261219",
+  "session": "NOCA follow-up 02 single-Station KV/vision compaction (RTX PRO 6000 (GPU 0))",
+  "priority": "P2",
+  "mode": "exclusive",
+  "host": "station-right",
+  "stations": [
+    "right"
+  ],
+  "resource_ids": [
+    "GPU-2fd00932-6173-73f2-9bf0-33854c69b3ac"
+  ],
+  "resource": "station-right RTX PRO 6000 (GPU 0) ONLY; Left RTX (studio-comfyui-8188), Left GB300, Sparks untouched",
+  "power_watts": 300,
+  "max_release_s": 120,
+  "ttl_s": 1800,
+  "id": "noca02-right-rtx-20261219",
+  "owner": "NOCA follow-up 02 single-Station KV/vision compaction (RTX PRO 6000 (GPU 0))",
+  "product_id": null,
+  "unit_id": null,
+  "gpu_uuids": [
+    "GPU-2fd00932-6173-73f2-9bf0-33854c69b3ac"
+  ],
+  "unscoped": false,
+  "acquired_at": "2026-12-19T20:58:00.326160+00:00",
+  "heartbeat_at": "2026-12-19T20:58:00.326160+00:00",
+  "expires_at": "2026-12-19T21:28:00.326160+00:00",
+  "preempt_requested_at": null,
+  "preempted_by": null,
+  "cleanup_receipt": null,
+  "claimed": "2026-12-19T20:58:00.326160+00:00",
+  "generation": 1059
+}

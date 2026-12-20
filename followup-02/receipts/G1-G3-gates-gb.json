@@ -1,0 +1,20 @@
+{
+ "glm": {
+  "first_cached": 0,
+  "second_cached": 0,
+  "prompt_tokens": 734,
+  "details_present": true
+ },
+ "G1_prefix_caching_on": false,
+ "G2_cached_tokens_present": true,
+ "G3_reset_makes_cold": {
+  "glm": {
+   "warm_cached": 0,
+   "reset_status": 200,
+   "after_reset_cached": 0,
+   "prompt_tokens": 731
+  },
+  "cold": true
+ },
+ "PASS": false
+}

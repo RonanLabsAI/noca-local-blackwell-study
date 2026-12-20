@@ -23,3 +23,21 @@
 [2026-12-19 12:24:50 PT] waiting (no preempt); conflicting leases: ['bb05-sm120-w150-right6000-20261219T094616', 'bb05-sm103-w88-rightgb300-20261219T113421']
 [2026-12-19 12:34:51 PT] waiting (no preempt); conflicting leases: ['bb05-sm120-w150-right6000-20261219T094616', 'bb05-sm103-w88-rightgb300-20261219T113421']
 [2026-12-19 12:41:51 PT] still leased after 7000s: ['bb05-sm120-w150-right6000-20261219T094616', 'bb05-sm103-w88-rightgb300-20261219T113421']
+[2026-12-19 12:58:00 PT] CLAIMED noca02-right-rtx-20261219 gen=1059 acquired_at=2026-12-19T20:58:00.326160+00:00 expires_at=2026-12-19T21:28:00.326160+00:00
+[2026-12-19 12:58:00 PT] heartbeat rtx pid 1889005
+[2026-12-19 12:58:06 PT] gemma: docker run rc=0 b765ecd739933c2ad65d4f2ea2019ca3a37f57e2693f3dd3c9320a01baf0a9bf 
+[2026-12-19 13:02:21 PT] servers ready={'gemma': True} after 255s
+[2026-12-19 13:02:25 PT] gates: {"gemma": {"first_cached": 0, "second_cached": 640, "prompt_tokens": 734, "details_present": true}, "G1_prefix_caching_on": true, "G2_cached_tokens_present": true, "G3_reset_makes_cold": {"gemma": {"warm_cached": 640, "reset_status": 200, "after_reset_cached": 0, "prompt_tokens": 731}, "cold": true}, "PASS": true}
+[2026-12-19 15:38:13 PT] CLAIMED noca02-right-gb300-20261219 gen=1068 acquired_at=2026-12-19T23:38:13.065548+00:00 expires_at=2026-12-20T00:08:13.065548+00:00
+[2026-12-19 15:38:13 PT] heartbeat gb pid 3254649
+[2026-12-19 15:38:15 PT] glm: docker run rc=0 898c9385cc2cf438a337d29627cb63a7ace8d68c5d2bf872a1aca8ae52397203 
+[2026-12-19 15:38:51 PT] glm container state=exited
+[2026-12-19 15:38:55 PT] glm: docker run rc=0 d1366bfda9813ff8eccc19fb790c1d5c1e8b183cb521d4b4894b97cf021a15f7 
+[2026-12-19 15:42:55 PT] glm container state=exited
+[2026-12-19 15:43:05 PT] glm: docker run rc=0 1f0e7b8f936bac75cc376e7dccc3d137f0c5a3c1e170478d82e52d42a25d24f5 
+[2026-12-19 15:53:34 PT] glm container state=exited
+[2026-12-19 15:58:50 PT] glm: docker run rc=0 7a7bb0a630826bb838b98058efe0bff54bdd2f4541841267a5ba597de135f0c4 
+[2026-12-19 16:12:17 PT] servers ready={'glm': True} after 807s
+[2026-12-19 16:12:21 PT] gates: {"glm": {"first_cached": 0, "second_cached": 0, "prompt_tokens": 734, "details_present": true}, "G1_prefix_caching_on": false, "G2_cached_tokens_present": true, "G3_reset_makes_cold": {"glm": {"warm_cached": 0, "reset_status": 200, "after_reset_cached": 0, "prompt_tokens": 731}, "cold": true}, "PASS": false}
+[2026-12-19 16:12:22 PT] gates: {"glm": {"first_cached": 0, "second_cached": 0, "prompt_tokens": 734, "details_present": true}, "gemma": {"first_cached": 0, "second_cached": 640, "prompt_tokens": 734, "details_present": true}, "G1_prefix_caching_on": false, "G2_cached_tokens_present": true, "G3_reset_makes_cold": {"glm": {"warm_cached": 0, "reset_status": 200, "after_reset_cached": 0, "prompt_tokens": 731}, "gemma": {"warm_cached": 640, "reset_status": 200, "after_reset_cached": 0, "prompt_tokens": 731}, "cold": true}, "PASS": false}
+[2026-12-19 16:12:51 PT] gates: {"glm": {"first_cached": 0, "second_cached": 8576, "prompt_tokens": 14266, "details_present": true}, "gemma": {"first_cached": 0, "second_cached": 14976, "prompt_tokens": 15017, "details_present": true}, "G1_prefix_caching_on": true, "G2_cached_tokens_present": true, "G3_reset_makes_cold": {"glm": {"warm_cached": 8576, "reset_status": 200, "after_reset_cached": 0, "prompt_tokens": 14263}, "gemma": {"warm_cached": 14976, "reset_status": 200, "after_reset_cached": 0, "prompt_tokens": 15013}, "cold": true}, "PASS": true}
