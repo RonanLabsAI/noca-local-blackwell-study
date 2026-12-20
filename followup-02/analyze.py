@@ -77,7 +77,7 @@ def flips(t, c):
 
 def main():
     M = {c: metrics(c) for c in GRID}
-    for extra in ("S1_A1", "S1_B3"):
+    for extra in ("A0r", "S1_A1", "S1_B3"):
         M[extra] = metrics(extra)
     V: dict = {"cells_run": [c for c in GRID if M.get(c)], "gate_G4": None, "arms": {}, "H": {}, "ship": None}
     a0 = M.get("A0")
@@ -116,6 +116,11 @@ def main():
             if t["key_overlap_rows"] > 0: pk.append("session-key overlap")
             V.setdefault("control_protocol_flags", {})[cell] = pk
     A1, B3, C1, C2, D1, D2, A0 = (M.get(x) for x in ("A1", "B3", "C1", "C2", "D1", "D2", "A0"))
+    if A0 and M.get("A0r"):
+        dp = abs(A0["passes"] - M["A0r"]["passes"])
+        V["A0r"] = {"A0": A0["passes"], "A0r": M["A0r"]["passes"], "abs_diff": dp, "noise_limited": dp > 6,
+                    "A0_strong_uncached": A0["strong_uncached_tokens"], "A0r_strong_uncached": M["A0r"]["strong_uncached_tokens"],
+                    "A0_wh": A0["combined_wh"], "A0r_wh": M["A0r"]["combined_wh"]}
     H = V["H"]
     if A1 and B3:
         rp, ru = red(B3, A1, "strong_prompt_tokens"), red(B3, A1, "strong_uncached_tokens")
@@ -170,7 +175,7 @@ def main():
     (W / "verdicts.json").write_text(json.dumps(V, indent=1, default=str))
     hdr = f"{'cell':5} {'pass':>4} {'gui':>3} {'fd':>2} {'400':>3} {'strongPrompt':>12} {'strongUncached':>14} {'imgOut':>6} {'sw':>4} {'GB300Wh':>8} {'RTXWh':>7} {'Wh/pass':>7}"
     print(hdr)
-    for c in GRID + ["S1_A1", "S1_B3"]:
+    for c in GRID + ["A0r", "S1_A1", "S1_B3"]:
         m = M.get(c)
         if m:
             print(f"{c:5} {m['passes']:>4} {m['gui_visual_passes']:>3} {m['false_done']:>2} {m['http_400']:>3} {m['strong_prompt_tokens']:>12} {m['strong_uncached_tokens']:>14} {m['strong_n_images_out']:>6} {m['tier_switches']:>4} {m['gb300_wh'] or 0:>8.1f} {m['rtx_wh'] or 0:>7.1f} {m['wh_per_pass'] or 0:>7.3f}")

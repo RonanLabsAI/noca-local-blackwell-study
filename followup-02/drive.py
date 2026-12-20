@@ -40,6 +40,7 @@ TTL_S = 1800
 
 CELLS = {
     "A0": [],
+    "A0r": [],  # amendment A8: repeat of A0 as a noise control, run last
     "A1": ["--escalate-vision"],
     "B1": ["--escalate-vision", "--history-policy", "window", "--history-k", "3"],
     "B2": ["--escalate-vision", "--history-policy", "window", "--history-k", "2"],
