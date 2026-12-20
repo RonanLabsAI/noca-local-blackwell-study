@@ -41,3 +41,27 @@
 [2026-12-19 16:12:21 PT] gates: {"glm": {"first_cached": 0, "second_cached": 0, "prompt_tokens": 734, "details_present": true}, "G1_prefix_caching_on": false, "G2_cached_tokens_present": true, "G3_reset_makes_cold": {"glm": {"warm_cached": 0, "reset_status": 200, "after_reset_cached": 0, "prompt_tokens": 731}, "cold": true}, "PASS": false}
 [2026-12-19 16:12:22 PT] gates: {"glm": {"first_cached": 0, "second_cached": 0, "prompt_tokens": 734, "details_present": true}, "gemma": {"first_cached": 0, "second_cached": 640, "prompt_tokens": 734, "details_present": true}, "G1_prefix_caching_on": false, "G2_cached_tokens_present": true, "G3_reset_makes_cold": {"glm": {"warm_cached": 0, "reset_status": 200, "after_reset_cached": 0, "prompt_tokens": 731}, "gemma": {"warm_cached": 640, "reset_status": 200, "after_reset_cached": 0, "prompt_tokens": 731}, "cold": true}, "PASS": false}
 [2026-12-19 16:12:51 PT] gates: {"glm": {"first_cached": 0, "second_cached": 8576, "prompt_tokens": 14266, "details_present": true}, "gemma": {"first_cached": 0, "second_cached": 14976, "prompt_tokens": 15017, "details_present": true}, "G1_prefix_caching_on": true, "G2_cached_tokens_present": true, "G3_reset_makes_cold": {"glm": {"warm_cached": 8576, "reset_status": 200, "after_reset_cached": 0, "prompt_tokens": 14263}, "gemma": {"warm_cached": 14976, "reset_status": 200, "after_reset_cached": 0, "prompt_tokens": 15013}, "cold": true}, "PASS": true}
+[2026-12-19 16:13:00 PT] CELL A0 start: (parent router, no flags)
+[2026-12-19 16:31:01 PT] CELL A0 done rc=0 wall=1081.0s
+[2026-12-19 16:35:11 PT] down ['noca02-glm']: leftover: none
+[2026-12-19 16:35:19 PT] GPU idle check RTX=['83653', '97887', '0'] GB300=['22', '256703', '0']
+[2026-12-19 16:35:20 PT] RELEASE gb noca02-right-gb300-20261219 rc=1 released_at=2026-12-19 16:35:20 PT  error: min_free_gib must be a finite number >= 0
+
+[2026-12-19 16:35:21 PT] down ['noca02-gemma']: leftover: none
+[2026-12-19 16:35:29 PT] GPU idle check RTX=['47', '97887', '0'] GB300=['22', '256703', '0']
+[2026-12-19 16:35:30 PT] RELEASE rtx noca02-right-rtx-20261219 rc=1 released_at=2026-12-19 16:35:30 PT  error: min_free_gib must be a finite number >= 0
+
+[2026-12-19 16:35:36 PT] down ['noca02-glm']: leftover: none
+[2026-12-19 16:35:45 PT] GPU idle check RTX=['47', '97887', '0'] GB300=['22', '256703', '0']
+[2026-12-19 16:35:45 PT] RELEASE gb noca02-right-gb300-20261219 rc=0 released_at=2026-12-19 16:35:45 PT {
+  "lease_id": "noca02-right-gb300-20261219",
+  "session": "NOCA follow-up 02 single-Station KV/vision compaction (GB300 (GPU 1))",
+  "priority": "P2",
+  "mode 
+[2026-12-19 16:35:45 PT] down ['noca02-gemma']: leftover: none
+[2026-12-19 16:35:54 PT] GPU idle check RTX=['47', '97887', '0'] GB300=['22', '256703', '0']
+[2026-12-19 16:35:54 PT] RELEASE rtx noca02-right-rtx-20261219 rc=0 released_at=2026-12-19 16:35:54 PT {
+  "lease_id": "noca02-right-rtx-20261219",
+  "session": "NOCA follow-up 02 single-Station KV/vision compaction (RTX PRO 6000 (GPU 0))",
+  "priority": "P2",
+   

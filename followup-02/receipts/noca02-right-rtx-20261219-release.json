@@ -1,0 +1,51 @@
+{
+  "lease_id": "noca02-right-rtx-20261219",
+  "session": "NOCA follow-up 02 single-Station KV/vision compaction (RTX PRO 6000 (GPU 0))",
+  "priority": "P2",
+  "mode": "exclusive",
+  "host": "station-right",
+  "stations": [
+    "right"
+  ],
+  "resource_ids": [
+    "GPU-2fd00932-6173-73f2-9bf0-33854c69b3ac"
+  ],
+  "resource": "station-right RTX PRO 6000 (GPU 0) ONLY; Left RTX (studio-comfyui-8188), Left GB300, Sparks untouched",
+  "power_watts": 300,
+  "max_release_s": 120,
+  "ttl_s": 1800,
+  "id": "noca02-right-rtx-20261219",
+  "owner": "NOCA follow-up 02 single-Station KV/vision compaction (RTX PRO 6000 (GPU 0))",
+  "product_id": null,
+  "unit_id": null,
+  "gpu_uuids": [
+    "GPU-2fd00932-6173-73f2-9bf0-33854c69b3ac"
+  ],
+  "unscoped": false,
+  "acquired_at": "2026-12-19T20:58:00.326160+00:00",
+  "heartbeat_at": "2026-12-20T00:34:06.834992+00:00",
+  "expires_at": "2026-12-20T01:04:06.834992+00:00",
+  "preempt_requested_at": null,
+  "preempted_by": null,
+  "cleanup_receipt": {
+    "verified": true,
+    "lease_id": "noca02-right-rtx-20261219",
+    "generation": 1059,
+    "checked_at": "2026-12-20T00:35:54.732608Z",
+    "resources": {
+      "GPU-2fd00932-6173-73f2-9bf0-33854c69b3ac": {
+        "compute_pids": [],
+        "memory_used_mib": 47,
+        "memory_total_mib": 97887,
+        "utilization_gpu": 0,
+        "free_gib": 95.546875,
+        "min_free_gib": 8.0,
+        "study_containers": []
+      }
+    }
+  },
+  "claimed": "2026-12-19T20:58:00.326160+00:00",
+  "generation": 1059,
+  "released": "2026-12-20T00:35:54.760139+00:00",
+  "outcome": "NOCA follow-up 02 rtx completed"
+}

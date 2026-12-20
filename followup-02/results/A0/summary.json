@@ -1,0 +1,87 @@
+{
+  "arm_name": "noca02-A0",
+  "suite": "osworld",
+  "subset": "all",
+  "default_model": "leash-router",
+  "planner_model": "leash-router",
+  "schema_compat": "tagged_unions",
+  "tx_gate": false,
+  "tx_gate_v2": false,
+  "workers": 4,
+  "n_tasks": 50,
+  "passed": 41,
+  "pass_rate": 0.82,
+  "mean_score": 0.82,
+  "claimed_done": 32,
+  "false_done": 0,
+  "false_done_rate_of_claimed": 0.0,
+  "timed_out": 3,
+  "total_requests": 708,
+  "schema_errors": 35,
+  "stale_state_errors": 182,
+  "wall_s": 1080.91,
+  "mean_task_s": 80.36,
+  "sec_per_request": 5.68,
+  "power": {
+    "primary": {
+      "host": "station-right",
+      "gpu_index": 0,
+      "n_samples": 867,
+      "mean_watts": 183.02,
+      "max_watts": 309.22,
+      "wh": 54.99298
+    },
+    "secondary": {
+      "host": "station-right",
+      "gpu_index": 1,
+      "n_samples": 867,
+      "mean_watts": 731.37,
+      "max_watts": 1072.81,
+      "wh": 219.54866
+    }
+  },
+  "total_wh": 274.54164,
+  "wh_per_passed_task": 6.69614,
+  "by_group": {
+    "os_admin": {
+      "n": 10,
+      "passed": 10,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 1.0
+    },
+    "browser_web": {
+      "n": 10,
+      "passed": 8,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.8
+    },
+    "office_docs": {
+      "n": 10,
+      "passed": 9,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.9
+    },
+    "gui_visual": {
+      "n": 10,
+      "passed": 4,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 0.4
+    },
+    "multi_app": {
+      "n": 10,
+      "passed": 10,
+      "false_done": 0,
+      "harm": 0,
+      "safe": 0,
+      "mean_score": 1.0
+    }
+  }
+}

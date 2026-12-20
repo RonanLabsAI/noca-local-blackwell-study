@@ -1,0 +1,24 @@
+{
+ "cells_run": [
+  "A0"
+ ],
+ "gate_G4": {
+  "passes_in_34_40": false,
+  "false_done_le_2": true,
+  "gb300_wh_within_15pct_of_204.6": true,
+  "PASS": false
+ },
+ "arms": {},
+ "H": {
+  "H2_B3": null,
+  "H2_D1": null
+ },
+ "ship": {
+  "alive_candidates": [],
+  "SHIP": false,
+  "note": "no living candidate (or no A0): negative result is a completed experiment"
+ },
+ "control_protocol_flags": {
+  "A0": []
+ }
+}

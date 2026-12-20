@@ -1,0 +1,20 @@
+{
+ "cleanup_receipt": {
+  "verified": true,
+  "lease_id": "noca02-right-rtx-20261219",
+  "generation": 1059,
+  "checked_at": "2026-12-20T00:35:54.732608Z",
+  "resources": {
+   "GPU-2fd00932-6173-73f2-9bf0-33854c69b3ac": {
+    "compute_pids": [],
+    "memory_used_mib": 47,
+    "memory_total_mib": 97887,
+    "utilization_gpu": 0,
+    "free_gib": 95.546875,
+    "min_free_gib": 8.0,
+    "study_containers": []
+   }
+  }
+ },
+ "outcome": "NOCA follow-up 02 rtx completed"
+}

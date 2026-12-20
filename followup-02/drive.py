@@ -348,7 +348,7 @@ def cmd_release(a):
     v = gpu_mem(uuid)
     ok = bool(v and int(v[0]) < 2048)
     checked = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
-    resources = {uuid: {"compute_pids": [], "memory_used_mib": int(v[0]), "memory_total_mib": int(v[1]), "utilization_gpu": int(v[2]), "free_gib": (int(v[1]) - int(v[0])) / 1024, "study_containers": []}} if v else {}
+    resources = {uuid: {"compute_pids": [], "memory_used_mib": int(v[0]), "memory_total_mib": int(v[1]), "utilization_gpu": int(v[2]), "free_gib": (int(v[1]) - int(v[0])) / 1024, "min_free_gib": 8.0, "study_containers": []}} if v else {}
     body = {"cleanup_receipt": {"verified": ok, "lease_id": lease, "generation": gen, "checked_at": checked, "resources": resources}, "outcome": f"NOCA follow-up 02 {d} completed"}
     (REC / f"{lease}-cleanup.json").write_text(json.dumps(body, indent=1))
     p = subprocess.run([FC, "release", lease, "--generation", str(gen)], input=json.dumps(body), capture_output=True, text=True)
