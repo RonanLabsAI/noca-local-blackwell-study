@@ -1,0 +1,16 @@
+{
+  "scope": "RonanLabs synthetic single-batch replays. The same 24 requests recur under four configurations. Each underlying job supplies two requests.",
+  "opportunities": 96,
+  "underlying_jobs": 12,
+  "baseline": {"admitted":37,"exact":13},
+  "expanded": {"admitted":81,"exact":13},
+  "added": {"wrong":44,"qwen38_subset":43,"unique_sequences":42,"digits_present":40},
+  "paired_first_read": {
+    "prefix":{"wrong":42,"exact":0,"unchanged":0},
+    "intact":{"wrong":41,"exact":0,"unchanged":1},
+    "controls":{"wrong":0,"exact":13,"unchanged":0}
+  },
+  "different_pairs_by_read":[9,15],
+  "separate_transfer": {"eligible":32,"ineligible":16,"direct_exact":26,"row_exact":26,"script_exact":32,"script_correct_holds":16},
+  "method": "Run bash verify.sh in the saved-edits directory of the linked study. This file is an aggregate summary."
+}

@@ -1,5 +1,7 @@
 # NVIDIA NOCA v0.0.1 on On-Premises Blackwell Silicon
 
+**Follow-up report** · [When Better Agents Make Worse Edits](saved-edits/README.md) examines saved files after a change to a laboratory action filter. Includes an offline recount and 97 paired-study trials. These trials are separate from the original runs below. The synthetic findings do not establish clinical safety or comparative whole-system energy savings.
+
 **Local open-weight VLMs, 1-Hz Watt-hour Pareto curves, modality-aware single-Station escalation (`LEASH`), and cross-screen clinical safety (`SEAM-24` + `tx_gate`) on unmodified `NVIDIA/NOCA v0.0.1` (`c0b61d3`).**
 
 - **1,130 isolated Ubuntu 24.04 desktop task & grounding executions** across **34 experimental arms** (`930` full container tasks + `200` unseen desktop grounding frames). A separate **1,000**-request Unix Domain Socket `policy_commit` latency microbenchmark is not included in that total.
